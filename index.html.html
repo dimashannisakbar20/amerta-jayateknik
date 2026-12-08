@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{if(localStorage.getItem("aj_theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<title>Amerta Jaya Teknik – Dashboard Sewa Alat</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjEwMCIgZmlsbD0iIzBDMTAxNCIvPjxwb2x5Z29uIHBvaW50cz0iODQuOTMsMjIuNDUgODguNzksOC42OSAxMTEuMjEsOC42OSAxMTUuMDcsMjIuNDUgMTI1LjcyLDI1LjMwIDEzNS45NSwxNS4zMSAxNTUuMzcsMjYuNTMgMTUxLjgzLDQwLjM4IDE1OS42Miw0OC4xNyAxNzMuNDcsNDQuNjMgMTg0LjY5LDY0LjA1IDE3NC43MCw3NC4yOCAxNzcuNTUsODQuOTMgMTkxLjMxLDg4Ljc5IDE5MS4zMSwxMTEuMjEgMTc3LjU1LDExNS4wNyAxNzQuNzAsMTI1LjcyIDE4NC42OSwxMzUuOTUgMTczLjQ3LDE1NS4zNyAxNTkuNjIsMTUxLjgzIDE1MS44MywxNTkuNjIgMTU1LjM3LDE3My40NyAxMzUuOTUsMTg0LjY5IDEyNS43MiwxNzQuNzAgMTE1LjA3LDE3Ny41NSAxMTEuMjEsMTkxLjMxIDg4Ljc5LDE5MS4zMSA4NC45MywxNzcuNTUgNzQuMjgsMTc0LjcwIDY0LjA1LDE4NC42OSA0NC42MywxNzMuNDcgNDguMTcsMTU5LjYyIDQwLjM4LDE1MS44MyAyNi41MywxNTUuMzcgMTUuMzEsMTM1Ljk1IDI1LjMwLDEyNS43MiAyMi40NSwxMTUuMDcgOC42OSwxMTEuMjEgOC42OSw4OC43OSAyMi40NSw4NC45MyAyNS4zMCw3NC4yOCAxNS4zMSw2NC4wNSAyNi41Myw0NC42MyA0MC4zOCw0OC4xNyA0OC4xNyw0MC4zOCA0NC42MywyNi41MyA2NC4wNSwxNS4zMSA3NC4yOCwyNS4zMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iNjciIGZpbGw9IiMwQzEwMTQiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjU5IiBmaWxsPSIjMEMxMDE0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iMTAwLjAwLDUwLjAwIDkyLjM1LDYzLjI2IDg2LjU5LDY0Ljg0IDkxLjc1LDcyLjcxIDgyLjM1LDcyLjE5IDg3LjUwLDgwLjA3IDc4LjEwLDc5LjU1IDgzLjI2LDg3LjQyIDczLjg2LDg2LjkwIDc5LjAyLDk0Ljc4IDY5LjYyLDk0LjI2IDc0Ljc3LDEwMi4xMyA2NS4zOCwxMDEuNjEgNzAuNTMsMTA5LjQ4IDYxLjEzLDEwOC45NiA2Mi42NSwxMTQuNzQgNTUuMDAsMTI4LjAwIi8+PHBvbHlsaW5lIHBvaW50cz0iMTAwLjAwLDUwLjAwIDEwNy42NSw2My4yNiAxMDYuMTMsNjkuMDQgMTE1LjUzLDY4LjUyIDExMC4zOCw3Ni4zOSAxMTkuNzcsNzUuODcgMTE0LjYyLDgzLjc0IDEyNC4wMiw4My4yMiAxMTguODYsOTEuMTAgMTI4LjI2LDkwLjU4IDEyMy4xMCw5OC40NSAxMzIuNTAsOTcuOTMgMTI3LjM1LDEwNS44MSAxMzYuNzUsMTA1LjI5IDEzMS41OSwxMTMuMTYgMTM3LjM1LDExNC43NCAxNDUuMDAsMTI4LjAwIi8+PHBvbHlsaW5lIHBvaW50cz0iNTUuMDAsMTI4LjAwIDcwLjMwLDEyOC4wMCA3NC41NCwxMzIuMjAgNzguNzksMTIzLjgwIDgzLjAzLDEzMi4yMCA4Ny4yNywxMjMuODAgOTEuNTEsMTMyLjIwIDk1Ljc2LDEyMy44MCAxMDAuMDAsMTMyLjIwIDEwNC4yNCwxMjMuODAgMTA4LjQ5LDEzMi4yMCAxMTIuNzMsMTIzLjgwIDExNi45NywxMzIuMjAgMTIxLjIxLDEyMy44MCAxMjUuNDYsMTMyLjIwIDEyOS43MCwxMjguMDAgMTQ1LjAwLDEyOC4wMCIvPjwvZz48L3N2Zz4=">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;background:#F8FAFC;color:#0F172A}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fade{animation:fadeUp .7s ease both}.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}
+.lift{transition:transform .3s,box-shadow .3s}.lift:hover{transform:translateY(-6px);box-shadow:0 18px 30px -12px rgba(15,23,42,.25)}
+.btn{transition:transform .15s,background .2s}.btn:active{transform:scale(.95)}
+.view{transition:opacity .5s,transform .5s}.view.hide{opacity:0;transform:scale(.98);pointer-events:none}
+body:not([data-role=admin]) .admin-only{display:none!important}
+.spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.grid-bg{background-image:linear-gradient(rgba(245,158,11,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(245,158,11,.08) 1px,transparent 1px);background-size:36px 36px}
+
+/* DARK MODE */
+html.dark{color-scheme:dark}
+html.dark body{background:#0B1220;color:#E2E8F0}
+html.dark .bg-white{background-color:#111A2E!important}
+html.dark .bg-white\/90{background-color:rgba(17,26,46,.92)!important}
+html.dark .bg-\[\#F8FAFC\]{background-color:#0B1220!important}
+html.dark .bg-slate-50,html.dark .hover\:bg-slate-50:hover{background-color:#172036!important}
+html.dark .bg-slate-100{background-color:#1B2540!important}
+html.dark .bg-slate-200{background-color:#2A3656!important}
+html.dark .bg-amber-50,html.dark .hover\:bg-amber-50:hover{background-color:rgba(245,158,11,.12)!important}
+html.dark .hover\:bg-amber-100:hover{background-color:rgba(245,158,11,.24)!important}
+html.dark .bg-red-50{background-color:rgba(239,68,68,.12)!important}
+html.dark .hover\:bg-red-100:hover{background-color:rgba(239,68,68,.24)!important}
+html.dark .bg-emerald-50{background-color:rgba(16,185,129,.12)!important}
+html.dark .bg-emerald-100{background-color:rgba(16,185,129,.2)!important}
+html.dark .bg-red-100{background-color:rgba(239,68,68,.2)!important}
+html.dark .bg-amber-100{background-color:rgba(245,158,11,.2)!important}
+html.dark .bg-\[\#0F172A\]{background-color:#1E293B}
+html.dark #side.bg-\[\#0F172A\]{background-color:#0F172A}
+html.dark .text-emerald-700,html.dark .text-emerald-600{color:#6EE7B7!important}
+html.dark .text-red-700,html.dark .text-red-600{color:#FCA5A5!important}
+html.dark .text-amber-700{color:#FCD34D!important}
+html.dark .text-slate-700{color:#CBD5E1!important}
+html.dark .text-slate-600{color:#A8B3C7!important}
+html.dark .text-slate-500{color:#94A3B8!important}
+html.dark .text-slate-400{color:#7C8AA3!important}
+html.dark .text-slate-300:not(#side *){color:#64748B!important}
+html.dark .text-\[\#0F172A\]{color:#E2E8F0!important}
+html.dark .bg-\[\#F59E0B\],html.dark .bg-\[\#F59E0B\] *{color:#0F172A!important}
+html.dark .border,html.dark .border-b,html.dark .border-t,html.dark .border-slate-100,html.dark .border-slate-200{border-color:#26324D!important}
+html.dark .hover\:border-amber-200:hover{border-color:rgba(245,158,11,.5)!important}
+html.dark input,html.dark select,html.dark textarea{color:#E2E8F0}
+html.dark input::placeholder{color:#64748B}
+html.dark select option{background:#111A2E;color:#E2E8F0}
+html.dark .lift:hover{box-shadow:0 18px 30px -12px rgba(0,0,0,.6)}
+.cal-day{transition:transform .15s,background .2s}.cal-day:active{transform:scale(.96)}
+
+/* ===== TEMA KERJA ===== */
+:root{--ink:#0F172A;--line:#DDE3EC}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+html body{font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:14px;line-height:1.5;background:#F2F4F8;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+html body .fade{animation:none}
+html body .lift{transition:border-color .15s,background-color .15s}
+html body .lift:hover{transform:none;box-shadow:none}
+html body .rounded-2xl{border-radius:10px}
+html body .rounded-xl{border-radius:8px}
+html body .rounded-lg{border-radius:6px}
+html body .border-slate-100{border-color:var(--line)}
+html body main>section.bg-white{padding:20px}
+html body main h2{font-size:1.125rem!important;line-height:1.4!important;font-weight:700!important;letter-spacing:-.01em}
+html body main h2+p{font-size:13px}
+html body main table thead tr{background:#F1F4F8}
+html body main table th{font-weight:600;font-size:12.5px;padding:10px 12px!important;white-space:nowrap}
+html body main table td{padding-left:12px;padding-right:12px}
+html body main table tr.late{box-shadow:inset 3px 0 0 #DC2626}
+html body #fform input:not([type=hidden]):not([type=file]),html body #fform select{padding-top:.6rem;padding-bottom:.6rem}
+html body #loginBtn{box-shadow:none}
+.themeBtn{display:grid;place-items:center}.themeBtn svg{width:20px;height:20px}
+:focus-visible{outline:2px solid #F59E0B;outline-offset:2px}
+html.dark main table thead tr{background:#172036}
+html.dark main table th{color:#94A3B8}
+
+/* sidebar */
+#side{background:var(--ink)}
+.nav{display:flex;align-items:center;gap:.75rem;padding:.55rem .75rem;border-radius:6px;color:#CBD5E1;font-weight:500;font-size:13.5px;border-left:3px solid transparent;transition:background-color .15s,color .15s}
+.nav svg{width:18px;height:18px;flex:none;opacity:.85}
+.nav:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav.on{background:rgba(245,158,11,.13);color:#FBBF24;border-left-color:#F59E0B}
+.side-foot{padding:12px;border-top:1px solid rgba(255,255,255,.08);display:grid;gap:2px}
+.side-btn{display:flex;align-items:center;gap:.75rem;padding:.55rem .75rem;border-radius:6px;font-size:13.5px;font-weight:500;color:#CBD5E1;text-align:left;width:100%;transition:background-color .15s}
+.side-btn svg{width:18px;height:18px;flex:none;opacity:.85}
+.side-btn:hover{background:rgba(255,255,255,.07);color:#fff}
+.side-out:hover{background:rgba(220,38,38,.28)}
+
+/* tombol & judul halaman */
+.pagehead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.pagehead h1{font-size:1.375rem;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+html body .btn-p{background:#F59E0B;color:#0F172A;font-weight:600;padding:.55rem 1rem;border-radius:8px;font-size:13.5px}
+html body .btn-p:hover{background:#FBBF24}
+html body .btn-o{border:1px solid #CBD5E1;background:#fff;color:#0F172A;font-weight:600;padding:.55rem 1rem;border-radius:8px;font-size:13.5px}
+html body .btn-o:hover{background:#F8FAFC}
+html.dark .btn-o{background:#111A2E;border-color:#334155;color:#E2E8F0}
+html.dark .btn-o:hover{background:#172036}
+
+/* ringkasan angka */
+.stats{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+@media(min-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1280px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:#fff;padding:16px 18px}
+.stat-h{display:flex;justify-content:space-between;align-items:center;color:#64748B;font-size:13px;font-weight:500}
+.stat-h svg{width:18px;height:18px;opacity:.7}
+.stat-v{margin-top:6px;font-size:1.75rem;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.stat-v small{font-size:13px;font-weight:500;color:#64748B;margin-left:4px;letter-spacing:0}
+.stat-s{margin-top:6px;font-size:12px;color:#64748B}
+.stat.key{box-shadow:inset 3px 0 0 #F59E0B}
+.stat .late-n{color:#B91C1C;font-weight:600}
+html.dark .stats{background:#26324D;border-color:#26324D}
+html.dark .stat{background:#111A2E}
+html.dark .stat-h,html.dark .stat-s,html.dark .stat-v small{color:#94A3B8}
+html.dark .stat .late-n{color:#FCA5A5}
+
+/* peringatan batas waktu sewa */
+.od{border:1px solid #FCA5A5;background:#FEF2F2;border-radius:10px;position:relative;padding:14px 16px 6px 28px;overflow:hidden}
+.od::before{content:"";position:absolute;inset:0 auto 0 0;width:10px;background:repeating-linear-gradient(-45deg,#0F172A 0 6px,#F59E0B 6px 12px)}
+.od.soon{border-color:#FCD34D;background:#FFFBEB}
+.od-t{display:flex;gap:10px;align-items:flex-start}
+.od-t svg{width:22px;height:22px;flex:none;color:#B91C1C;margin-top:1px}
+.od.soon .od-t svg{color:#B45309}
+.od h3{font-size:15px;font-weight:700;color:#991B1B;line-height:1.3}
+.od.soon h3{color:#92400E}
+.od-sub{font-size:12.5px;color:#7F1D1D}
+.od.soon .od-sub{color:#78350F}
+.od-grp{font-size:12.5px;font-weight:600;margin:12px 0 2px}
+.od-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:10px 0;border-top:1px solid rgba(153,27,27,.16)}
+.od.soon .od-row,.od .od-row.soon{border-top-color:rgba(180,83,9,.2)}
+.od-info{min-width:0;flex:1 1 220px}
+.od-info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.od-info span{font-size:12px;color:#64748B}
+.od-due{font-size:12.5px;font-weight:700;color:#B91C1C;text-align:right;min-width:120px}
+.od-due.soon{color:#B45309}
+.od-due small{display:block;font-weight:400;color:#64748B;font-size:11.5px}
+.od-act{display:flex;gap:6px;flex-wrap:wrap}
+.od-act button{padding:.4rem .75rem;border-radius:6px;font-size:12px;font-weight:600;background:#fff;border:1px solid #CBD5E1;color:#0F172A}
+.od-act button:hover{background:#F8FAFC}
+html.dark .od{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.4)}
+html.dark .od.soon{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.4)}
+html.dark .od h3{color:#FCA5A5}html.dark .od.soon h3{color:#FCD34D}
+html.dark .od-t svg{color:#FCA5A5}html.dark .od.soon .od-t svg{color:#FCD34D}
+html.dark .od-sub,html.dark .od.soon .od-sub{color:#CBD5E1}
+html.dark .od-due{color:#FCA5A5}html.dark .od-due.soon{color:#FCD34D}
+html.dark .od-info span,html.dark .od-due small{color:#94A3B8}
+html.dark .od-act button{background:#111A2E;border-color:#334155;color:#E2E8F0}
+html.dark .od-row{border-top-color:rgba(255,255,255,.1)}
+#bellN{position:absolute;top:-5px;right:-7px;min-width:16px;height:16px;border-radius:9px;background:#DC2626;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px;line-height:1}
+
+/* struk */
+.rc{background:#fff;color:#111;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:12px;line-height:1.5;padding:20px 16px;border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.rc hr{border:0;border-top:1px dashed #555;margin:9px 0}
+.rc .c{text-align:center}
+.rc .lbl{color:#555}
+.rc .r{display:flex;justify-content:space-between;gap:10px}
+.rc .r .v{text-align:right;word-break:break-word;max-width:62%}
+.rc-logo{width:56px;height:56px;border-radius:50%;margin:0 auto 6px;filter:grayscale(1);display:block}
+.rc-name{font-weight:600;font-size:13px;letter-spacing:.02em}
+.rc-t{font-weight:600;letter-spacing:.08em;margin-bottom:6px}
+.rc-tot{font-weight:600;font-size:14px}
+.rc .stamp{display:inline-block;padding:2px 14px;border:2px solid;font-weight:600;letter-spacing:.1em;transform:rotate(-3deg)}
+.rc .stamp.ok{color:#047857}.rc .stamp.no{color:#B91C1C}
+.rc,.rc *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.rc{box-sizing:border-box}
+.rc-note{white-space:pre-wrap;word-break:break-word}
+.rc-s .rc-logo{width:40px;height:40px;margin-bottom:4px}
+.rc-s .rc-name{font-size:11px}
+.rc-s .rc-tot{font-size:12px}
+@media print{
+  .noprint{display:none!important}
+  html.dark body{background:#fff!important;color:#111!important}
+  /* INVOICE: alur normal supaya bisa lebih dari 1 halaman */
+  body.pr-inv>*:not(#modal){display:none!important}
+  body.pr-inv #modal{position:static!important;display:block!important;opacity:1!important;background:none!important;padding:0!important;overflow:visible!important}
+  body.pr-inv #inv{max-width:none!important;width:100%!important;margin:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+  body.pr-inv #inv table{page-break-inside:auto}
+  body.pr-inv #inv tr{break-inside:avoid}
+  /* STRUK */
+  body.pr-struk>*:not(#smodal){display:none!important}
+  body.pr-struk #smodal{position:static!important;display:block!important;opacity:1!important;background:none!important;padding:0!important;overflow:visible!important}
+  body.pr-struk #smodal>div{display:block!important;margin:0!important;max-width:none!important;width:auto!important}
+  body.pr-struk #strukBox{margin:0!important;box-shadow:none!important;border-radius:0!important}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" class="fixed inset-0 z-[60] bg-[#0F172A] flex-col items-center justify-center text-white hidden" style="opacity:0;transition:opacity .4s">
+  <svg class="spin w-14 h-14" viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" fill="none" stroke="#F59E0B" stroke-width="5" stroke-dasharray="90 40" stroke-linecap="round"/></svg>
+  <p class="mt-4 font-semibold">Menyiapkan dashboard…</p>
+</div>
+
+<!-- LOGIN -->
+<section id="login" class="view min-h-screen grid lg:grid-cols-2">
+  <button type="button" onclick="toggleTheme()" class="themeBtn btn fixed top-4 right-4 z-20 w-11 h-11 rounded-full bg-white border border-slate-200 shadow text-xl" aria-label="Ganti tema">🌙</button>
+  <div class="relative hidden lg:flex flex-col justify-between p-12 text-white bg-[#0F172A] grid-bg overflow-hidden">
+    <svg class="absolute -right-24 -bottom-24 w-[520px] opacity-20" viewBox="0 0 100 100" fill="none" stroke="#F59E0B" stroke-width="3"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="12"/><path d="M50 4v14M50 82v14M4 50h14M82 50h14M17 17l10 10M73 73l10 10M83 17L73 27M27 73L17 83"/></svg>
+    <div class="flex items-center gap-3 fade"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjEwMCIgZmlsbD0iIzBDMTAxNCIvPjxwb2x5Z29uIHBvaW50cz0iODQuOTMsMjIuNDUgODguNzksOC42OSAxMTEuMjEsOC42OSAxMTUuMDcsMjIuNDUgMTI1LjcyLDI1LjMwIDEzNS45NSwxNS4zMSAxNTUuMzcsMjYuNTMgMTUxLjgzLDQwLjM4IDE1OS42Miw0OC4xNyAxNzMuNDcsNDQuNjMgMTg0LjY5LDY0LjA1IDE3NC43MCw3NC4yOCAxNzcuNTUsODQuOTMgMTkxLjMxLDg4Ljc5IDE5MS4zMSwxMTEuMjEgMTc3LjU1LDExNS4wNyAxNzQuNzAsMTI1LjcyIDE4NC42OSwxMzUuOTUgMTczLjQ3LDE1NS4zNyAxNTkuNjIsMTUxLjgzIDE1MS44MywxNTkuNjIgMTU1LjM3LDE3My40NyAxMzUuOTUsMTg0LjY5IDEyNS43MiwxNzQuNzAgMTE1LjA3LDE3Ny41NSAxMTEuMjEsMTkxLjMxIDg4Ljc5LDE5MS4zMSA4NC45MywxNzcuNTUgNzQuMjgsMTc0LjcwIDY0LjA1LDE4NC42OSA0NC42MywxNzMuNDcgNDguMTcsMTU5LjYyIDQwLjM4LDE1MS44MyAyNi41MywxNTUuMzcgMTUuMzEsMTM1Ljk1IDI1LjMwLDEyNS43MiAyMi40NSwxMTUuMDcgOC42OSwxMTEuMjEgOC42OSw4OC43OSAyMi40NSw4NC45MyAyNS4zMCw3NC4yOCAxNS4zMSw2NC4wNSAyNi41Myw0NC42MyA0MC4zOCw0OC4xNyA0OC4xNyw0MC4zOCA0NC42MywyNi41MyA2NC4wNSwxNS4zMSA3NC4yOCwyNS4zMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iNjciIGZpbGw9IiMwQzEwMTQiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjU5IiBmaWxsPSIjMEMxMDE0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iMTAwLjAwLDUwLjAwIDkyLjM1LDYzLjI2IDg2LjU5LDY0Ljg0IDkxLjc1LDcyLjcxIDgyLjM1LDcyLjE5IDg3LjUwLDgwLjA3IDc4LjEwLDc5LjU1IDgzLjI2LDg3LjQyIDczLjg2LDg2LjkwIDc5LjAyLDk0Ljc4IDY5LjYyLDk0LjI2IDc0Ljc3LDEwMi4xMyA2NS4zOCwxMDEuNjEgNzAuNTMsMTA5LjQ4IDYxLjEzLDEwOC45NiA2Mi42NSwxMTQuNzQgNTUuMDAsMTI4LjAwIi8+PHBvbHlsaW5lIHBvaW50cz0iMTAwLjAwLDUwLjAwIDEwNy42NSw2My4yNiAxMDYuMTMsNjkuMDQgMTE1LjUzLDY4LjUyIDExMC4zOCw3Ni4zOSAxMTkuNzcsNzUuODcgMTE0LjYyLDgzLjc0IDEyNC4wMiw4My4yMiAxMTguODYsOTEuMTAgMTI4LjI2LDkwLjU4IDEyMy4xMCw5OC40NSAxMzIuNTAsOTcuOTMgMTI3LjM1LDEwNS44MSAxMzYuNzUsMTA1LjI5IDEzMS41OSwxMTMuMTYgMTM3LjM1LDExNC43NCAxNDUuMDAsMTI4LjAwIi8+PHBvbHlsaW5lIHBvaW50cz0iNTUuMDAsMTI4LjAwIDcwLjMwLDEyOC4wMCA3NC41NCwxMzIuMjAgNzguNzksMTIzLjgwIDgzLjAzLDEzMi4yMCA4Ny4yNywxMjMuODAgOTEuNTEsMTMyLjIwIDk1Ljc2LDEyMy44MCAxMDAuMDAsMTMyLjIwIDEwNC4yNCwxMjMuODAgMTA4LjQ5LDEzMi4yMCAxMTIuNzMsMTIzLjgwIDExNi45NywxMzIuMjAgMTIxLjIxLDEyMy44MCAxMjUuNDYsMTMyLjIwIDEyOS43MCwxMjguMDAgMTQ1LjAwLDEyOC4wMCIvPjwvZz48L3N2Zz4=" alt="Logo Amerta Jaya Teknik" class="w-14 h-14 rounded-full object-contain"><span class="font-bold text-lg">Amerta Jaya Teknik</span></div>
+    <div class="relative fade d2">
+      <h1 class="text-3xl xl:text-4xl font-bold leading-tight tracking-tight">Sewa alat, servis, dan tagihan dalam satu sistem kerja.</h1>
+      <p class="mt-4 text-slate-300 max-w-md">Genset, mesin las, alat bobok beton, scaffolding, hingga rewinding motor 1–3 phase.</p>
+      <ul class="mt-8 space-y-2.5 text-sm text-slate-300 max-w-md"><li class="flex gap-3 items-start"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-[#F59E0B] shrink-0"></span>Catat penyewaan alat dan pantau batas waktu kembali.</li><li class="flex gap-3 items-start"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-[#F59E0B] shrink-0"></span>Catat servis mesin dan rewinding motor.</li><li class="flex gap-3 items-start"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-[#F59E0B] shrink-0"></span>Cetak invoice dan struk langsung dari dashboard.</li></ul>
+    </div>
+    <p class="relative text-sm text-slate-400">Serang, Banten · 089665619986</p>
+  </div>
+  <div class="flex items-center justify-center p-6 sm:p-12 bg-[#F8FAFC]">
+    <form id="loginForm" class="w-full max-w-md fade" onsubmit="return false">
+      <div class="lg:hidden flex items-center gap-2 mb-8"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjEwMCIgZmlsbD0iIzBDMTAxNCIvPjxwb2x5Z29uIHBvaW50cz0iODQuOTMsMjIuNDUgODguNzksOC42OSAxMTEuMjEsOC42OSAxMTUuMDcsMjIuNDUgMTI1LjcyLDI1LjMwIDEzNS45NSwxNS4zMSAxNTUuMzcsMjYuNTMgMTUxLjgzLDQwLjM4IDE1OS42Miw0OC4xNyAxNzMuNDcsNDQuNjMgMTg0LjY5LDY0LjA1IDE3NC43MCw3NC4yOCAxNzcuNTUsODQuOTMgMTkxLjMxLDg4Ljc5IDE5MS4zMSwxMTEuMjEgMTc3LjU1LDExNS4wNyAxNzQuNzAsMTI1LjcyIDE4NC42OSwxMzUuOTUgMTczLjQ3LDE1NS4zNyAxNTkuNjIsMTUxLjgzIDE1MS44MywxNTkuNjIgMTU1LjM3LDE3My40NyAxMzUuOTUsMTg0LjY5IDEyNS43MiwxNzQuNzAgMTE1LjA3LDE3Ny41NSAxMTEuMjEsMTkxLjMxIDg4Ljc5LDE5MS4zMSA4NC45MywxNzcuNTUgNzQuMjgsMTc0LjcwIDY0LjA1LDE4NC42OSA0NC42MywxNzMuNDcgNDguMTcsMTU5LjYyIDQwLjM4LDE1MS44MyAyNi41MywxNTUuMzcgMTUuMzEsMTM1Ljk1IDI1LjMwLDEyNS43MiAyMi40NSwxMTUuMDcgOC42OSwxMTEuMjEgOC42OSw4OC43OSAyMi40NSw4NC45MyAyNS4zMCw3NC4yOCAxNS4zMSw2NC4wNSAyNi41Myw0NC42MyA0MC4zOCw0OC4xNyA0OC4xNyw0MC4zOCA0NC42MywyNi41MyA2NC4wNSwxNS4zMSA3NC4yOCwyNS4zMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iNjciIGZpbGw9IiMwQzEwMTQiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjU5IiBmaWxsPSIjMEMxMDE0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iMTAwLjAwLDUwLjAwIDkyLjM1LDYzLjI2IDg2LjU5LDY0Ljg0IDkxLjc1LDcyLjcxIDgyLjM1LDcyLjE5IDg3LjUwLDgwLjA3IDc4LjEwLDc5LjU1IDgzLjI2LDg3LjQyIDczLjg2LDg2LjkwIDc5LjAyLDk0Ljc4IDY5LjYyLDk0LjI2IDc0Ljc3LDEwMi4xMyA2NS4zOCwxMDEuNjEgNzAuNTMsMTA5LjQ4IDYxLjEzLDEwOC45NiA2Mi42NSwxMTQuNzQgNTUuMDAsMTI4LjAwIi8+PHBvbHlsaW5lIHBvaW50cz0iMTAwLjAwLDUwLjAwIDEwNy42NSw2My4yNiAxMDYuMTMsNjkuMDQgMTE1LjUzLDY4LjUyIDExMC4zOCw3Ni4zOSAxMTkuNzcsNzUuODcgMTE0LjYyLDgzLjc0IDEyNC4wMiw4My4yMiAxMTguODYsOTEuMTAgMTI4LjI2LDkwLjU4IDEyMy4xMCw5OC40NSAxMzIuNTAsOTcuOTMgMTI3LjM1LDEwNS44MSAxMzYuNzUsMTA1LjI5IDEzMS41OSwxMTMuMTYgMTM3LjM1LDExNC43NCAxNDUuMDAsMTI4LjAwIi8+PHBvbHlsaW5lIHBvaW50cz0iNTUuMDAsMTI4LjAwIDcwLjMwLDEyOC4wMCA3NC41NCwxMzIuMjAgNzguNzksMTIzLjgwIDgzLjAzLDEzMi4yMCA4Ny4yNywxMjMuODAgOTEuNTEsMTMyLjIwIDk1Ljc2LDEyMy44MCAxMDAuMDAsMTMyLjIwIDEwNC4yNCwxMjMuODAgMTA4LjQ5LDEzMi4yMCAxMTIuNzMsMTIzLjgwIDExNi45NywxMzIuMjAgMTIxLjIxLDEyMy44MCAxMjUuNDYsMTMyLjIwIDEyOS43MCwxMjguMDAgMTQ1LjAwLDEyOC4wMCIvPjwvZz48L3N2Zz4=" alt="Logo" class="w-11 h-11 rounded-full object-contain"><b>Amerta Jaya Teknik</b></div>
+      <h2 class="text-2xl font-bold tracking-tight">Masuk ke akun Anda</h2>
+      <p class="text-slate-500 mt-1 mb-8">Gunakan nama atau email dan password akun Anda.</p>
+      <label class="text-sm font-semibold">Nama / Email</label>
+      <input id="user" type="text" autocomplete="username" placeholder="Nama lengkap atau email" class="mt-1 mb-5 w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#F59E0B] transition">
+      <label class="text-sm font-semibold">Password</label>
+      <div class="relative mt-1 mb-4">
+        <input id="pass" type="password" autocomplete="current-password" placeholder="Password" class="w-full px-4 py-3 pr-12 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#F59E0B] transition">
+        <button type="button" id="eye" aria-label="Tampilkan password" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0F172A]">
+          <svg id="eyeI" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="flex items-center justify-between text-sm mb-6">
+        <label class="flex items-center gap-2"><input type="checkbox" class="accent-[#F59E0B] w-4 h-4" checked> Ingat saya</label>
+        
+      </div>
+      <button id="loginBtn" class="btn w-full py-3.5 rounded-xl bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A] font-bold">Masuk</button>
+      <p id="err" class="text-red-600 text-sm mt-3 hidden"></p>
+      <p id="ok" class="text-emerald-600 text-sm mt-3 hidden"></p>
+      <p class="text-sm text-slate-500 mt-6 text-center">Belum punya akun? <button type="button" onclick="showReg(true)" class="font-bold text-[#0F172A] hover:underline">Daftar</button></p>
+    </form>
+    <form id="regForm" class="w-full max-w-md hidden" onsubmit="return false">
+      <h2 class="text-2xl font-bold tracking-tight">Buat akun</h2>
+      <p class="text-slate-500 mt-1 mb-6">Akun baru berperan sebagai User. Admin dapat mengubah peran Anda.</p>
+      <label class="text-sm font-semibold">Nama lengkap</label>
+      <input id="rNama" class="mt-1 mb-4 w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#F59E0B]">
+      <label class="text-sm font-semibold">Email</label>
+      <input id="rEmail" type="email" class="mt-1 mb-4 w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#F59E0B]">
+      <label class="text-sm font-semibold">Password (min. 6 karakter)</label>
+      <input id="rPass" type="password" class="mt-1 mb-5 w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#F59E0B]">
+      <button id="regBtn" class="btn w-full py-3.5 rounded-xl bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A] font-bold">Daftar</button>
+      <p id="rErr" class="text-red-600 text-sm mt-3 hidden"></p>
+      <p class="text-sm text-slate-500 mt-6 text-center">Sudah punya akun? <button type="button" onclick="showReg(false)" class="font-bold text-[#0F172A] hover:underline">Masuk</button></p>
+    </form>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<div id="dash" class="view hide hidden min-h-screen">
+  <aside id="side" class="fixed inset-y-0 left-0 w-64 bg-[#0F172A] text-white flex flex-col z-40 -translate-x-full lg:translate-x-0 transition-transform duration-300">
+    <div class="flex items-center gap-3 px-5 h-16 border-b border-white/10"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjEwMCIgZmlsbD0iIzBDMTAxNCIvPjxwb2x5Z29uIHBvaW50cz0iODQuOTMsMjIuNDUgODguNzksOC42OSAxMTEuMjEsOC42OSAxMTUuMDcsMjIuNDUgMTI1LjcyLDI1LjMwIDEzNS45NSwxNS4zMSAxNTUuMzcsMjYuNTMgMTUxLjgzLDQwLjM4IDE1OS42Miw0OC4xNyAxNzMuNDcsNDQuNjMgMTg0LjY5LDY0LjA1IDE3NC43MCw3NC4yOCAxNzcuNTUsODQuOTMgMTkxLjMxLDg4Ljc5IDE5MS4zMSwxMTEuMjEgMTc3LjU1LDExNS4wNyAxNzQuNzAsMTI1LjcyIDE4NC42OSwxMzUuOTUgMTczLjQ3LDE1NS4zNyAxNTkuNjIsMTUxLjgzIDE1MS44MywxNTkuNjIgMTU1LjM3LDE3My40NyAxMzUuOTUsMTg0LjY5IDEyNS43MiwxNzQuNzAgMTE1LjA3LDE3Ny41NSAxMTEuMjEsMTkxLjMxIDg4Ljc5LDE5MS4zMSA4NC45MywxNzcuNTUgNzQuMjgsMTc0LjcwIDY0LjA1LDE4NC42OSA0NC42MywxNzMuNDcgNDguMTcsMTU5LjYyIDQwLjM4LDE1MS44MyAyNi41MywxNTUuMzcgMTUuMzEsMTM1Ljk1IDI1LjMwLDEyNS43MiAyMi40NSwxMTUuMDcgOC42OSwxMTEuMjEgOC42OSw4OC43OSAyMi40NSw4NC45MyAyNS4zMCw3NC4yOCAxNS4zMSw2NC4wNSAyNi41Myw0NC42MyA0MC4zOCw0OC4xNyA0OC4xNyw0MC4zOCA0NC42MywyNi41MyA2NC4wNSwxNS4zMSA3NC4yOCwyNS4zMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iNjciIGZpbGw9IiMwQzEwMTQiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjU5IiBmaWxsPSIjMEMxMDE0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iMTAwLjAwLDUwLjAwIDkyLjM1LDYzLjI2IDg2LjU5LDY0Ljg0IDkxLjc1LDcyLjcxIDgyLjM1LDcyLjE5IDg3LjUwLDgwLjA3IDc4LjEwLDc5LjU1IDgzLjI2LDg3LjQyIDczLjg2LDg2LjkwIDc5LjAyLDk0Ljc4IDY5LjYyLDk0LjI2IDc0Ljc3LDEwMi4xMyA2NS4zOCwxMDEuNjEgNzAuNTMsMTA5LjQ4IDYxLjEzLDEwOC45NiA2Mi42NSwxMTQuNzQgNTUuMDAsMTI4LjAwIi8+PHBvbHlsaW5lIHBvaW50cz0iMTAwLjAwLDUwLjAwIDEwNy42NSw2My4yNiAxMDYuMTMsNjkuMDQgMTE1LjUzLDY4LjUyIDExMC4zOCw3Ni4zOSAxMTkuNzcsNzUuODcgMTE0LjYyLDgzLjc0IDEyNC4wMiw4My4yMiAxMTguODYsOTEuMTAgMTI4LjI2LDkwLjU4IDEyMy4xMCw5OC40NSAxMzIuNTAsOTcuOTMgMTI3LjM1LDEwNS44MSAxMzYuNzUsMTA1LjI5IDEzMS41OSwxMTMuMTYgMTM3LjM1LDExNC43NCAxNDUuMDAsMTI4LjAwIi8+PHBvbHlsaW5lIHBvaW50cz0iNTUuMDAsMTI4LjAwIDcwLjMwLDEyOC4wMCA3NC41NCwxMzIuMjAgNzguNzksMTIzLjgwIDgzLjAzLDEzMi4yMCA4Ny4yNywxMjMuODAgOTEuNTEsMTMyLjIwIDk1Ljc2LDEyMy44MCAxMDAuMDAsMTMyLjIwIDEwNC4yNCwxMjMuODAgMTA4LjQ5LDEzMi4yMCAxMTIuNzMsMTIzLjgwIDExNi45NywxMzIuMjAgMTIxLjIxLDEyMy44MCAxMjUuNDYsMTMyLjIwIDEyOS43MCwxMjguMDAgMTQ1LjAwLDEyOC4wMCIvPjwvZz48L3N2Zz4=" alt="Logo" class="w-11 h-11 rounded-full object-contain"><div class="leading-tight"><b>Amerta Jaya</b><br><span class="text-xs text-slate-400">Teknik</span></div></div>
+    <nav class="flex-1 p-3 space-y-0.5 overflow-y-auto" aria-label="Menu utama">
+      <a href="#dashboard" class="nav on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg> Dashboard</a>
+      <a href="#katalog" class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 9.4 7.5 4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg> Katalog alat sewa</a>
+      <a href="#penyewa" class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Data penyewa</a>
+      <a href="#invoice" class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg> Invoice &amp; tagihan</a>
+      <a href="#kalender" class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Kalender transaksi</a>
+      <a href="#servis" class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg> Servis alat</a>
+      <a href="#pengeluaran" class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg> Pengeluaran</a>
+      <a href="#akun" class="nav admin-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg> Kelola akun</a>
+    </nav>
+    <div class="side-foot"><button onclick="editMe()" class="side-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Profil saya</button><button id="logout" class="side-btn side-out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg> Keluar</button></div>
+  </aside>
+
+  <div class="lg:ml-64">
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200 px-4 sm:px-8 h-16 flex items-center gap-3" style="padding-top:env(safe-area-inset-top,0px)">
+      <button id="burger" class="lg:hidden w-9 h-9 grid place-items-center rounded-lg hover:bg-slate-100" aria-label="Menu"><span class="w-5 h-5 block"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span></button>
+      <div class="hidden md:block leading-tight"><p class="font-semibold text-sm"><span id="meName">Admin</span> <span id="meRole" class="ml-1 text-[11px] capitalize px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold align-middle"></span></p><p id="hdrDate" class="text-xs text-slate-500"></p></div>
+      <input id="search" placeholder="Cari alat atau invoice…" class="ml-auto flex-1 max-w-sm px-4 py-2 rounded-lg bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]">
+      <button type="button" onclick="toggleTheme()" class="themeBtn btn w-10 h-10 shrink-0 rounded-full hover:bg-slate-100 transition" aria-label="Ganti tema" title="Mode gelap"></button>
+      <button class="relative w-10 h-10 shrink-0 grid place-items-center rounded-full hover:bg-slate-100 transition" aria-label="Peringatan sewa" title="Peringatan batas waktu sewa" onclick="(document.querySelector('#overduePanel:not(.hidden)')||document.querySelector('#dashboard')).scrollIntoView({behavior:'smooth',block:'start'})"><span class="w-5 h-5 block"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span id="bellN" class="hidden">0</span></button>
+      <button onclick="editMe()" title="Edit profil" aria-label="Edit profil" id="meAv" class="w-10 h-10 shrink-0 rounded-full bg-[#0F172A] text-[#F59E0B] grid place-items-center font-bold overflow-hidden ring-2 ring-transparent hover:ring-[#F59E0B] transition">A</button>
+    </header>
+
+    <main class="p-4 sm:p-8 space-y-6 max-w-[1440px]">
+      <section id="dashboard" class="space-y-4">
+        <div class="pagehead"><div><h1>Ringkasan operasional</h1><p class="text-slate-500 text-sm">Status alat, tagihan, dan penyewaan yang perlu ditindaklanjuti.</p></div>
+          <div class="flex flex-wrap gap-2"><button onclick="addInv()" class="btn btn-p">Catat penyewaan</button><button onclick="addServis()" class="btn btn-o">Catat servis</button></div></div>
+        <div id="overduePanel" class="hidden" role="alert"></div>
+        <div class="stats">
+          <div class="stat"><div class="stat-h"><span>Alat tersedia</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 9.4 7.5 4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div><p class="stat-v"><span class="count" data-k="avail" data-to="0">0</span><small>unit</small></p></div>
+          <div class="stat"><div class="stat-h"><span>Sedang disewa</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></div><p class="stat-v"><span class="count" data-k="rent" data-to="0">0</span><small>unit</small></p><p class="stat-s"><span class="late-n"><span class="count" data-k="late" data-to="0">0</span> terlambat</span> dari batas kembali</p></div>
+          <div class="stat"><div class="stat-h"><span>Invoice belum lunas</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><p class="stat-v"><span class="count" data-k="due" data-to="0">0</span><small>transaksi</small></p></div>
+          <div class="stat key"><div class="stat-h"><span>Pendapatan bersih bulan ini</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></div><p class="stat-v"><small style="margin:0 4px 0 0">Rp</small><span id="netVal">0</span></p><p class="stat-s">Pengeluaran Rp <span class="count" data-k="exp" data-to="0">0</span> · Sewa Rp <span class="count" data-k="revSewa" data-to="0">0</span> · Servis Rp <span class="count" data-k="revServis" data-to="0">0</span></p></div>
+        </div>
+      </section>
+
+      <section id="grafik" class="grid xl:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-100 p-6"><div class="flex flex-wrap items-start justify-between gap-2"><div><h2 class="text-xl font-extrabold">Penjualan Bulanan</h2><p id="chMonthlySub" class="text-slate-500 text-sm"></p></div><div class="flex gap-3 text-xs text-slate-500"><span><i class="inline-block w-2.5 h-2.5 rounded-sm align-middle" style="background:#16A34A"></i> Lunas</span><span><i class="inline-block w-2.5 h-2.5 rounded-sm align-middle" style="background:#DC2626"></i> Belum lunas</span></div></div><div id="chMonthly" class="mt-4"></div></div>
+        <div class="bg-white rounded-2xl border border-slate-100 p-6"><div class="flex flex-wrap items-start justify-between gap-2"><div><h2 class="text-xl font-extrabold">Penjualan Harian</h2><p id="chDailySub" class="text-slate-500 text-sm"></p></div><div class="flex gap-3 text-xs text-slate-500"><span><i class="inline-block w-2.5 h-2.5 rounded-sm align-middle" style="background:#16A34A"></i> Lunas</span><span><i class="inline-block w-2.5 h-2.5 rounded-sm align-middle" style="background:#DC2626"></i> Belum lunas</span></div></div><div id="chDaily" class="mt-4"></div></div>
+      </section>
+
+      <section id="katalog">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-4"><div><h2 class="text-2xl font-extrabold">Katalog Alat Sewa</h2><p class="text-slate-500 text-sm">Pilih alat dan sewa langsung.</p></div>
+          <div class="flex flex-wrap justify-end gap-2 text-sm font-semibold" id="filters"><button onclick="addItem()" class="admin-only btn px-4 py-2 rounded-full bg-[#F59E0B] text-[#0F172A] font-bold">Tambah alat</button><button data-f="all" class="f px-4 py-2 rounded-full bg-[#0F172A] text-white">Semua</button><button data-f="Tersedia" class="f px-4 py-2 rounded-full bg-white border">Tersedia</button><button data-f="Disewa" class="f px-4 py-2 rounded-full bg-white border">Disewa</button></div></div>
+        <input id="katSearch" type="search" placeholder="Cari nama alat atau status…" class="mb-5 w-full max-w-sm px-4 py-2.5 rounded-xl bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] text-sm">
+        <div id="cards" class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5"></div>
+      </section>
+
+      <section id="penyewa" class="bg-white rounded-2xl border border-slate-100 p-6">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-4"><div><h2 class="text-2xl font-extrabold">Data Penyewa</h2><p class="text-slate-500 text-sm" id="custCount">Diperbarui otomatis dari invoice.</p></div>
+          <input id="custSearch" type="search" placeholder="Cari nama penyewa, proyek, atau alat…" class="flex-1 min-w-[220px] max-w-sm px-4 py-2.5 rounded-xl bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] text-sm"></div>
+        <div id="custGrid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4 text-sm"></div>
+        <div class="text-center mt-4"><button id="custMore" onclick="custLim+=6;custRows()" class="hidden btn px-5 py-2.5 rounded-xl border font-semibold text-sm">Tampilkan lebih banyak</button></div>
+      </section>
+
+      <section id="servis" class="bg-white rounded-2xl border border-slate-100 p-6">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-4"><div><h2 class="text-2xl font-extrabold">Servis Alat</h2><p class="text-slate-500 text-sm" id="servCount">Perbaikan, perawatan, dan rewinding motor.</p></div>
+          <div class="flex flex-wrap items-center gap-2 flex-1 justify-end"><input id="servSearch" type="search" placeholder="Cari alat, pekerjaan, status, atau penyewa…" class="flex-1 min-w-[200px] max-w-sm px-4 py-2.5 rounded-xl bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] text-sm"><button onclick="addServis()" class="btn px-4 py-2.5 rounded-xl bg-[#F59E0B] font-bold text-[#0F172A] text-sm">Tambah servis</button></div></div>
+        <div id="srows" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4 text-sm"></div>
+      </section>
+
+      <section id="pengeluaran" class="bg-white rounded-2xl border border-slate-100 p-6">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-4"><div><h2 class="text-2xl font-extrabold">Pengeluaran</h2><p class="text-slate-500 text-sm" id="expCount">Otomatis mengurangi pendapatan bersih bulanan.</p></div>
+          <div class="flex flex-wrap items-center gap-2"><input id="expMonth" type="month" class="px-3 py-2 rounded-xl border border-slate-200 text-sm"><input id="expSearch" type="search" placeholder="Cari nama barang…" class="min-w-[160px] px-4 py-2.5 rounded-xl bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] text-sm"><button onclick="addExp()" class="btn btn-p">Catat pengeluaran</button></div></div>
+        <div id="expSum" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5 text-sm"></div>
+        <div class="overflow-x-auto"><table class="w-full text-sm text-left min-w-[680px]"><thead class="text-slate-500 border-b"><tr><th class="py-3">Tanggal &amp; jam</th><th>Nama barang</th><th>Jumlah</th><th>Harga satuan</th><th>Total</th><th></th></tr></thead><tbody id="expRows"></tbody></table></div>
+      </section>
+
+      <section id="akun" class="admin-only bg-white rounded-2xl border border-slate-100 p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h2 class="text-2xl font-extrabold">Kelola Akun</h2><p class="text-slate-500 text-sm">Admin dapat menambah, mengedit (termasuk foto), mengubah peran, dan menghapus akun.</p></div>
+        <div class="flex flex-wrap items-center gap-2 flex-1 justify-end"><input id="userSearch" type="search" placeholder="Cari nama, email, atau peran…" class="flex-1 min-w-[200px] max-w-sm px-4 py-2.5 rounded-xl bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] text-sm"><button onclick="addUser()" class="btn px-4 py-2.5 rounded-xl bg-[#F59E0B] font-bold text-[#0F172A] text-sm">Tambah akun</button></div></div>
+        <div class="overflow-x-auto"><table class="w-full text-sm text-left min-w-[720px]"><thead class="text-slate-500 border-b"><tr><th class="py-3">Nama</th><th>Email</th><th>Peran</th><th>Password</th><th></th></tr></thead><tbody id="urows"></tbody></table></div>
+      </section>
+
+      <section id="invoice" class="bg-white rounded-2xl border border-slate-100 p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><h2 class="text-2xl font-extrabold">Invoice dan penyewaan aktif</h2><div class="flex items-center gap-2"><span id="apiState" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-slate-100 text-slate-500">Menghubungkan API…</span><button onclick="addInv()" class="btn px-4 py-2.5 rounded-xl bg-[#F59E0B] text-[#0F172A] text-sm font-bold">Buat invoice</button><button onclick="exportXlsx()" class="admin-only btn px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold hover:bg-slate-50">Ekspor Excel</button></div></div>
+        <input id="invSearch" type="search" placeholder="Cari no. invoice, penyewa, proyek, barang, atau status…" class="mb-4 w-full max-w-md px-4 py-2.5 rounded-xl bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] text-sm">
+        <div class="overflow-x-auto"><table class="w-full text-sm text-left min-w-[760px]">
+          <thead class="text-slate-500 border-b"><tr><th class="py-3 pl-6">No. Invoice</th><th>Jenis / Proyek</th><th>Barang</th><th>Durasi</th><th>Total</th><th>Status</th><th></th></tr></thead>
+          <tbody id="rows"></tbody></table></div>
+      </section>
+      <section id="kalender" class="bg-white rounded-2xl border border-slate-100 p-6">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-4"><div><h2 class="text-2xl font-extrabold">Kalender Transaksi</h2><p class="text-slate-500 text-sm">Lihat pendataan bulan lalu. Klik tanggal untuk melihat transaksi hari itu.</p></div>
+          <div class="flex flex-wrap items-center gap-2"><button onclick="calNav(-1)" class="btn w-10 h-10 rounded-xl border font-bold" aria-label="Bulan sebelumnya">‹</button><input id="calMonth" type="month" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#F59E0B]"><button onclick="calNav(1)" class="btn w-10 h-10 rounded-xl border font-bold" aria-label="Bulan berikutnya">›</button><button onclick="calToday()" class="btn px-4 py-2.5 rounded-xl bg-[#F59E0B] font-bold text-[#0F172A] text-sm">Hari ini</button></div></div>
+        <input id="calSearch" type="search" placeholder="Cari invoice di kalender: no. invoice, penyewa, proyek, barang, status…" class="mb-4 w-full max-w-lg px-4 py-2.5 rounded-xl bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] text-sm">
+        <div id="calSum" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5 text-sm"></div>
+        <h3 id="calTitle" class="text-lg font-extrabold mb-3"></h3>
+        <div class="grid grid-cols-7 gap-1 sm:gap-2 text-center text-xs font-bold text-slate-500 mb-1"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+        <div id="calGrid" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
+        <div id="calDetail" class="mt-6"></div>
+        <div id="calResults" class="mt-6"></div>
+      </section>
+      <footer class="text-center text-xs text-slate-400 pb-4">© 2026 CV. Amerta Jaya Teknik · Serang, Banten · Amertajayateknik@gmail.com</footer>
+    </main>
+  </div>
+</div>
+
+<!-- MODAL INVOICE -->
+<div id="modal" class="fixed inset-0 z-50 hidden items-start sm:items-center justify-center p-4 bg-[#0F172A]/70 overflow-y-auto" style="opacity:0;transition:opacity .3s">
+  <div id="inv" class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-6 sm:p-10 my-4" style="transition:transform .3s;transform:translateY(20px)"></div>
+</div>
+
+<div id="cmodal" class="fixed inset-0 z-[45] hidden items-start sm:items-center justify-center p-4 bg-[#0F172A]/70 overflow-y-auto" style="opacity:0;transition:opacity .3s">
+  <div id="cbox" class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 sm:p-8 my-4"></div>
+</div>
+<div id="fmodal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 bg-[#0F172A]/70" style="opacity:0;transition:opacity .3s">
+  <form id="fform" class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6 max-h-[90vh] overflow-y-auto"></form>
+</div>
+
+<!-- MODAL STRUK -->
+<div id="smodal" class="fixed inset-0 z-[56] hidden items-start sm:items-center justify-center p-4 bg-[#0F172A]/70 overflow-y-auto" style="opacity:0;transition:opacity .3s">
+  <div class="my-4 w-full max-w-[420px] flex flex-col items-center">
+    <div id="strukBox" class="rc"></div>
+    <div class="noprint w-full mt-3 p-3 rounded-xl bg-white text-sm space-y-3">
+      <label class="block"><span class="text-xs font-semibold text-slate-500">Catatan di struk (opsional)</span>
+        <textarea id="strukNote" rows="2" maxlength="200" placeholder="Contoh: Alat diambil sendiri, kembalikan sebelum jam 17.00" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]" oninput="strukNoteIn(this.value)" onchange="strukNoteSave()"></textarea></label>
+      <label class="flex items-center justify-between gap-3"><span class="text-xs font-semibold text-slate-500">Lebar kertas struk (mm)</span>
+        <input id="strukW" type="number" min="40" max="110" step="1" value="58" class="w-24 px-3 py-1.5 rounded-lg border border-slate-200 text-right" oninput="strukWIn(this.value)"></label>
+    </div>
+    <div class="noprint flex gap-2 mt-3 w-full"><button onclick="closeStruk()" class="btn flex-1 py-2.5 rounded-lg bg-white border border-slate-200 font-semibold">Tutup</button><button onclick="printStruk()" class="btn flex-1 py-2.5 rounded-lg bg-[#F59E0B] text-[#0F172A] font-bold">Cetak struk</button></div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const rp=n=>'Rp '+n.toLocaleString('id-ID');
+const SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+function applyThemeBtn(){const d=document.documentElement.classList.contains('dark');$$('.themeBtn').forEach(b=>{b.innerHTML=d?SUN:MOON;b.title=d?'Mode terang':'Mode gelap'})}
+function toggleTheme(){const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('aj_theme',d?'dark':'light')}catch(e){}applyThemeBtn()}
+applyThemeBtn();
+window.addEventListener('beforeprint',()=>document.documentElement.classList.remove('dark'));
+window.addEventListener('afterprint',()=>{try{if(localStorage.getItem('aj_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}});
+const LOGO='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjEwMCIgZmlsbD0iIzBDMTAxNCIvPjxwb2x5Z29uIHBvaW50cz0iODQuOTMsMjIuNDUgODguNzksOC42OSAxMTEuMjEsOC42OSAxMTUuMDcsMjIuNDUgMTI1LjcyLDI1LjMwIDEzNS45NSwxNS4zMSAxNTUuMzcsMjYuNTMgMTUxLjgzLDQwLjM4IDE1OS42Miw0OC4xNyAxNzMuNDcsNDQuNjMgMTg0LjY5LDY0LjA1IDE3NC43MCw3NC4yOCAxNzcuNTUsODQuOTMgMTkxLjMxLDg4Ljc5IDE5MS4zMSwxMTEuMjEgMTc3LjU1LDExNS4wNyAxNzQuNzAsMTI1LjcyIDE4NC42OSwxMzUuOTUgMTczLjQ3LDE1NS4zNyAxNTkuNjIsMTUxLjgzIDE1MS44MywxNTkuNjIgMTU1LjM3LDE3My40NyAxMzUuOTUsMTg0LjY5IDEyNS43MiwxNzQuNzAgMTE1LjA3LDE3Ny41NSAxMTEuMjEsMTkxLjMxIDg4Ljc5LDE5MS4zMSA4NC45MywxNzcuNTUgNzQuMjgsMTc0LjcwIDY0LjA1LDE4NC42OSA0NC42MywxNzMuNDcgNDguMTcsMTU5LjYyIDQwLjM4LDE1MS44MyAyNi41MywxNTUuMzcgMTUuMzEsMTM1Ljk1IDI1LjMwLDEyNS43MiAyMi40NSwxMTUuMDcgOC42OSwxMTEuMjEgOC42OSw4OC43OSAyMi40NSw4NC45MyAyNS4zMCw3NC4yOCAxNS4zMSw2NC4wNSAyNi41Myw0NC42MyA0MC4zOCw0OC4xNyA0OC4xNyw0MC4zOCA0NC42MywyNi41MyA2NC4wNSwxNS4zMSA3NC4yOCwyNS4zMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iNjciIGZpbGw9IiMwQzEwMTQiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjU5IiBmaWxsPSIjMEMxMDE0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iMTAwLjAwLDUwLjAwIDkyLjM1LDYzLjI2IDg2LjU5LDY0Ljg0IDkxLjc1LDcyLjcxIDgyLjM1LDcyLjE5IDg3LjUwLDgwLjA3IDc4LjEwLDc5LjU1IDgzLjI2LDg3LjQyIDczLjg2LDg2LjkwIDc5LjAyLDk0Ljc4IDY5LjYyLDk0LjI2IDc0Ljc3LDEwMi4xMyA2NS4zOCwxMDEuNjEgNzAuNTMsMTA5LjQ4IDYxLjEzLDEwOC45NiA2Mi42NSwxMTQuNzQgNTUuMDAsMTI4LjAwIi8+PHBvbHlsaW5lIHBvaW50cz0iMTAwLjAwLDUwLjAwIDEwNy42NSw2My4yNiAxMDYuMTMsNjkuMDQgMTE1LjUzLDY4LjUyIDExMC4zOCw3Ni4zOSAxMTkuNzcsNzUuODcgMTE0LjYyLDgzLjc0IDEyNC4wMiw4My4yMiAxMTguODYsOTEuMTAgMTI4LjI2LDkwLjU4IDEyMy4xMCw5OC40NSAxMzIuNTAsOTcuOTMgMTI3LjM1LDEwNS44MSAxMzYuNzUsMTA1LjI5IDEzMS41OSwxMTMuMTYgMTM3LjM1LDExNC43NCAxNDUuMDAsMTI4LjAwIi8+PHBvbHlsaW5lIHBvaW50cz0iNTUuMDAsMTI4LjAwIDcwLjMwLDEyOC4wMCA3NC41NCwxMzIuMjAgNzguNzksMTIzLjgwIDgzLjAzLDEzMi4yMCA4Ny4yNywxMjMuODAgOTEuNTEsMTMyLjIwIDk1Ljc2LDEyMy44MCAxMDAuMDAsMTMyLjIwIDEwNC4yNCwxMjMuODAgMTA4LjQ5LDEzMi4yMCAxMTIuNzMsMTIzLjgwIDExNi45NywxMzIuMjAgMTIxLjIxLDEyMy44MCAxMjUuNDYsMTMyLjIwIDEyOS43MCwxMjguMDAgMTQ1LjAwLDEyOC4wMCIvPjwvZz48L3N2Zz4=';
+const API_URL='https://script.google.com/macros/s/AKfycbw3VdWCQG1Wcl0zLH2MvnZlmVxUfRFLt0lrr-q1xnEvQgeqTCBeC2ntVAoQ-Fo_bnsI/exec';
+let items=[
+ {n:'Genset Silent 10 kVA',p:450000,s:'Tersedia',c:'#F59E0B',i:'⚡'},
+ {n:'Mesin Las Inverter 450W',p:85000,s:'Tersedia',c:'#38BDF8',i:'🔥'},
+ {n:'Jack Hammer / Mesin Bobok Beton',p:150000,s:'Disewa',c:'#F87171',i:'🔨'},
+ {n:'Scaffolding / Perancah Besi (1 Set)',p:35000,s:'Tersedia',c:'#34D399',i:'🏗️'}];
+let invs=[
+ {no:'INV-0212-01',t:'PT Karya Bangun Serang',pr:'Gudang Cikande',b:'Genset Silent 10 kVA',d:5,h:450000,l:true,tg:'02 Des 2026'},
+ {no:'INV-0412-01',t:'CV Sinar Konstruksi',pr:'Ruko Cilegon Baru',b:'Jack Hammer / Mesin Bobok Beton',d:3,h:150000,l:false,tg:'04 Des 2026'},
+ {no:'INV-0512-01',t:'Bpk. Hendra Wijaya',pr:'Renovasi Rumah',b:'Scaffolding (1 Set)',d:14,h:35000,l:true,tg:'05 Des 2026'},
+ {no:'INV-0612-01',t:'PT Mitra Fabrikasi',pr:'Workshop Cilegon',b:'Mesin Las Inverter 450W',d:7,h:85000,l:false,tg:'06 Des 2026'}];
+
+
+function pick(o,keys,def){
+  const m={};Object.keys(o||{}).forEach(k=>{m[k.toLowerCase().replace(/[^a-z0-9]/g,'')]=o[k]});
+  for(const k of keys){const v=m[k.toLowerCase().replace(/[^a-z0-9]/g,'')];if(v!==undefined&&v!==null&&v!=='')return v}
+  return def;
+}
+function fmtTgl(v){
+  if(!v)return '';
+  const d=new Date(v);if(isNaN(d))return String(v);
+  const b=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  return String(d.getDate()).padStart(2,'0')+' '+b[d.getMonth()]+' '+d.getFullYear();
+}
+function mapData(d){
+  if(!d)return;
+  const alat=Array.isArray(d.barang)?d.barang:(Array.isArray(d.alat)?d.alat:[]);
+  const trx=Array.isArray(d.transaksi)?d.transaksi:(Array.isArray(d.invoice)?d.invoice:[]);
+  const nameById={};
+  if(alat.length&&!LS.g('aj_items',null)){
+    items=alat.map((a,i)=>{
+      const id=pick(a,['ID_Barang','id'],'');
+      const nama=pick(a,['Nama_Barang','Nama_Alat','Nama','nama'],'Tanpa nama');
+      nameById[id]=nama;
+      const st=String(pick(a,['Status','status'],'Tersedia'));
+      return {n:nama,p:+pick(a,['Harga_Satuan','Harga_Sewa','Harga','harga'],0),s:/sewa/i.test(st)?'Disewa':'Tersedia',c:['#F59E0B','#38BDF8','#F87171','#34D399'][i%4],i:pick(a,['Ikon','Icon','ikon'],'🧰'),q:(z=>isNaN(z)?1:Math.max(0,Math.floor(z)))(+pick(a,['Stok','Jumlah_Stok'],1))};
+    });
+  } else alat.forEach(a=>{nameById[pick(a,['ID_Barang','id'],'')]=pick(a,['Nama_Barang','Nama_Alat','Nama','nama'],'')});
+  if(trx.length&&!LS.g('aj_invs',null)){
+    invs=trx.map(v=>{
+      const idb=pick(v,['ID_Barang'],'');
+      const st=String(pick(v,['Status','Status_Bayar','Lunas'],''));
+      return {
+        no:pick(v,['No_Invoice','No','Invoice'],'-'),
+        t:pick(v,['Penyewa','Nama_Penyewa','Nama','Nama_Pelanggan','Email'],'-'),
+        pr:pick(v,['Proyek','Lokasi'],''),
+        b:pick(v,['Nama_Barang','Barang','Alat'],nameById[idb]||idb||'-'),
+        d:+pick(v,['Durasi','Qty','Jumlah','Satuan'],1)||1,
+        h:+pick(v,['Harga_Satuan','Harga','harga'],0),
+        l:/^(true|lunas)$/i.test(st),
+        tg:fmtTgl(pick(v,['Tanggal','Tgl'],'')),n:Math.max(1,Math.floor(+pick(v,['Jumlah_Unit','Unit'],1))||1),nt:pick(v,['Catatan','Note'],'')
+      };
+    });
+  }
+}
+function apiState(ok){const e=$('#apiState');if(!e)return;e.textContent=ok?'● API terhubung':'○ Mode offline (data contoh)';e.className='text-xs font-semibold px-3 py-1.5 rounded-full '+(ok?'bg-emerald-100 text-emerald-700':'bg-amber-100 text-amber-700')}
+async function loadData(){
+  try{const r=await fetch(API_URL+'?action=getData');const d=await r.json();mapData(d);apiState(true)}
+  catch(e){console.warn('API gagal',e);apiState(false)}
+  syncStock();cards();rows();updDash();alertLogin();
+}
+async function apiPost(payload){
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
+  return r.json();
+}
+async function sewa(nama){
+  try{await apiPost({action:'sewa',alat:nama,tanggal:new Date().toISOString()});toast(nama+' tercatat di spreadsheet')}
+  catch(e){toast('API tidak terjangkau, '+nama+' belum tersimpan')}
+}
+function exportXlsx(){
+  if(typeof XLSX==='undefined'){toast('Library Excel belum termuat');return}
+  const isS=v=>String(v.b).startsWith('Servis:');
+  const row=(v,jasa)=>{const c=calc(v);return{'No. Invoice':v.no,'Penyewa':v.t,'Proyek':v.pr,[jasa?'Jasa Servis':'Barang']:jasa?String(v.b).replace(/^Servis:\s*/,''):v.b,'Jumlah Unit':qOf(v),'Durasi (hari)':v.d,'Harga/hari':v.h,'Subtotal':c.sub,'Diskon':c.dc,'Total':c.tot,'Status':v.l?'Lunas':'Belum Lunas','Tanggal':v.tg}};
+  const sewa=invs.filter(v=>!isS(v)).map(v=>row(v,0)),srv=invs.filter(isS).map(v=>row(v,1));
+  const hS=['No. Invoice','Penyewa','Proyek','Barang','Jumlah Unit','Durasi (hari)','Harga/hari','Subtotal','Diskon','Total','Status','Tanggal'];
+  const hV=hS.map(h=>h==='Barang'?'Jasa Servis':h);
+  const kat=items.map(x=>{const s=stockOf(x);return{'Nama Alat':x.n,'Harga/hari':x.p,'Stok Total':s.q,'Stok Ready':s.av,'Sedang Disewa':s.out,'Status':x.s}});
+  const cols=[16,24,22,34,10,12,12,14,12,14,12,14].map(w=>({wch:w}));
+  const wb=XLSX.utils.book_new();
+  const w1=XLSX.utils.json_to_sheet(sewa,{header:hS});w1['!cols']=cols;
+  XLSX.utils.book_append_sheet(wb,w1,'Invoice Sewa');
+  const w2=XLSX.utils.json_to_sheet(srv,{header:hV});w2['!cols']=cols;
+  XLSX.utils.book_append_sheet(wb,w2,'Invoice Servis');
+  const w3=XLSX.utils.json_to_sheet(kat,{header:['Nama Alat','Harga/hari','Stok Total','Stok Ready','Sedang Disewa','Status']});w3['!cols']=[{wch:36},{wch:14},{wch:12},{wch:12},{wch:14},{wch:12}];
+  XLSX.utils.book_append_sheet(wb,w3,'Katalog Alat');
+  const w4=XLSX.utils.json_to_sheet(exps.slice().sort((a,b)=>a.ts-b.ts).map(e=>({'Tanggal':fmtD(new Date(e.ts)),'Jam':fmtJam(new Date(e.ts)),'Nama Barang':e.n,'Jumlah':+e.q,'Harga Satuan':+e.h,'Total':expTot(e)})),{header:['Tanggal','Jam','Nama Barang','Jumlah','Harga Satuan','Total']});w4['!cols']=[14,12,30,10,14,14].map(w=>({wch:w}));
+  XLSX.utils.book_append_sheet(wb,w4,'Pengeluaran');
+  XLSX.writeFile(wb,'Amerta-Jaya-Teknik-'+new Date().toISOString().slice(0,10)+'.xlsx');
+  toast('File Excel diunduh');
+}
+
+const LS={g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function sha(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('aj::'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+btoa(unescape(encodeURIComponent('aj::'+t)))}}
+let me=null,users=LS.g('aj_users',[]),servis=LS.g('aj_servis',[
+ {a:'Genset 5 kVA',k:'Ganti oli, busi, dan filter',t:'01 Des 2026',b:350000,s:'Dikerjakan'},
+ {a:'Motor 3 Phase 5.5 kW',k:'Rewinding kumparan',t:'03 Des 2026',b:1200000,s:'Antrian'},
+ {a:'Mesin Las Inverter',k:'Ganti kabel elektroda',t:'28 Nov 2026',b:150000,s:'Selesai'}]);
+{const li=LS.g('aj_items',null);if(li)items=li;const lv=LS.g('aj_invs',null);if(lv)invs=lv}
+const sv=(k,v)=>{if(!LS.s(k,v))toast('Penyimpanan browser penuh, foto/data terakhir mungkin tidak tersimpan')};
+const saveItems=()=>{sv('aj_items',items);updDash()},saveServis=()=>{sv('aj_servis',servis);updDash()},saveUsers=()=>sv('aj_users',users),saveInvs=()=>{sv('aj_invs',invs);updDash()};
+const sync=(action,d)=>apiPost({action,...d}).catch(()=>{});
+/* PENGELUARAN */
+let exps=LS.g('aj_exp',[]);
+const saveExp=()=>{sv('aj_exp',exps);updDash()},expTot=e=>(+e.q||0)*(+e.h||0);
+const expIn=(e,y,m)=>{const d=new Date(e.ts);return d.getFullYear()===y&&d.getMonth()===m};
+function expSum(n){return exps.filter(e=>expIn(e,n.getFullYear(),n.getMonth())).reduce((a,e)=>a+expTot(e),0)}
+function netUpd(V){const nv=$('#netVal');if(nv){nv.textContent=(V.net<0?'−':'')+Math.abs(V.net).toLocaleString('id-ID');nv.style.color=V.net<0?'#B91C1C':''}expRows()}
+const toLocalIn=ts=>{const d=new Date(ts),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())};
+function expFields(e){return[{k:'n',l:'Nama barang',v:e?e.n:''},{k:'q',l:'Jumlah',t:'number',v:e?e.q:1},{k:'h',l:'Harga satuan (Rp)',t:'number',v:e?e.h:''},{k:'tg',l:'Tanggal & jam',t:'datetime-local',v:toLocalIn(e?e.ts:Date.now())}]}
+function expParse(d){const q=+d.q,h=+d.h,ts=new Date(d.tg).getTime();
+  if(!d.n.trim())return{e:'Nama barang wajib diisi.'};if(!(q>0))return{e:'Jumlah harus lebih dari 0.'};if(!(h>=0))return{e:'Harga tidak valid.'};if(isNaN(ts))return{e:'Tanggal & jam tidak valid.'};
+  return{n:d.n.trim(),q,h,ts}}
+function addExp(){formModal('Catat Pengeluaran',expFields(),d=>{const r=expParse(d);if(r.e)return r.e;r.by=me?me.nama:'';exps.unshift(r);saveExp();
+  expMonthTo(new Date(r.ts));toast('Pengeluaran '+rp(expTot(r))+' dicatat · pendapatan bersih berkurang');sync('tambahPengeluaran',{nama:r.n,jumlah:r.q,harga:r.h,total:expTot(r),waktu:new Date(r.ts).toISOString()})},'Simpan','Total = jumlah × harga satuan, langsung memotong pendapatan bersih bulan tanggal tersebut.')}
+function editExp(i){if(!isAdm())return toast('Hanya admin yang dapat mengubah data');const e=exps[i];
+  formModal('Edit Pengeluaran',expFields(e),d=>{const r=expParse(d);if(r.e)return r.e;Object.assign(e,r);saveExp();toast('Pengeluaran diperbarui');sync('ubahPengeluaran',{nama:e.n,jumlah:e.q,harga:e.h,waktu:new Date(e.ts).toISOString()})})}
+function delExp(i){if(!isAdm())return toast('Hanya admin yang dapat menghapus');const e=exps[i];
+  formModal('Hapus pengeluaran?',[],()=>{exps.splice(i,1);saveExp();toast('Pengeluaran dihapus');sync('hapusPengeluaran',{nama:e.n,waktu:new Date(e.ts).toISOString()})},'Hapus','<b>'+esc(e.n)+'</b> ('+rp(expTot(e))+') akan dihapus dan pendapatan bersih bertambah kembali.')}
+function expMonthTo(d){const m=$('#expMonth');if(m){m.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');expRows()}}
+function expRows(){const g=$('#expRows');if(!g)return;const mi=$('#expMonth');if(!mi.value)mi.value=toLocalIn(Date.now()).slice(0,7);
+  const [y,m]=mi.value.split('-').map(Number),q=$('#expSearch').value.trim().toLowerCase(),adm=isAdm(),
+  all=exps.map((e,i)=>({e,i})).filter(({e})=>expIn(e,y,m-1)).sort((a,b)=>b.e.ts-a.e.ts),list=all.filter(({e})=>!q||e.n.toLowerCase().includes(q)),
+  tot=all.reduce((a,{e})=>a+expTot(e),0),V=dashVals(new Date(y,m-1,1)),box=(l,v,c)=>`<div class="p-3 rounded-xl ${c}"><p class="text-xs text-slate-500">${l}</p><b class="text-base">${v}</b></div>`;
+  $('#expSum').innerHTML=box('Pendapatan',rp(V.rev),'bg-slate-50')+box('Pengeluaran',rp(tot),tot?'bg-red-50':'bg-slate-50')+box('Pendapatan bersih',(V.net<0?'−':'')+rp(Math.abs(V.net)),V.net<0?'bg-red-50':'bg-emerald-50')+box('Jumlah catatan',all.length+' item','bg-slate-50');
+  $('#expCount').textContent='Otomatis mengurangi pendapatan bersih bulanan'+(q?' · '+list.length+' cocok':'');
+  g.innerHTML=list.map(({e,i})=>{const d=new Date(e.ts);return `<tr class="border-b last:border-0 hover:bg-slate-50 transition"><td class="py-3 whitespace-nowrap">${fmtD(d)}<br><span class="text-xs text-slate-400">${fmtJam(d)}</span></td><td class="font-semibold">${esc(e.n)}</td><td>${(+e.q).toLocaleString('id-ID')}</td><td>${rp(+e.h)}</td><td class="font-semibold">${rp(expTot(e))}</td><td class="text-right whitespace-nowrap">${adm?`<button onclick="editExp(${i})" class="btn px-3 py-2 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold hover:bg-amber-100">Edit</button> <button onclick="delExp(${i})" class="btn px-3 py-2 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100">Hapus</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="6" class="py-6 text-slate-400">Belum ada pengeluaran pada bulan ini.</td></tr>'}
+const isAdm=()=>me&&me.role==='admin';
+async function initUsers(){if(!users.length){users=[{nama:'Admin Amerta',email:'admin@amertajayateknik.com',h:await sha('password123'),pw:'password123',role:'admin'}];saveUsers()}}
+const ready=initUsers();
+const COL=['#F59E0B','#38BDF8','#F87171','#34D399','#A78BFA'];
+const today=()=>new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+
+function fieldHtml(x,inp){
+  if(x.photo){const mx=x.max||640,av=mx<=320;return `<label class="text-sm font-semibold">${x.l||'Foto (opsional)'}</label><div class="mt-1 mb-4"><div id="phPrev" class="hidden relative mb-2 ${av?'w-28 mx-auto':''}"><img id="phImg" alt="" class="${av?'w-28 h-28 rounded-full object-cover border':'w-full h-40 object-cover rounded-xl border'}"><button type="button" onclick="setPhoto('')" class="absolute ${av?'-top-1 -right-1':'top-2 right-2'} w-8 h-8 rounded-full bg-black/60 text-white" aria-label="Hapus foto">✕</button></div><div class="grid grid-cols-2 gap-2"><button type="button" onclick="phPick('phCam')" class="btn py-2.5 rounded-xl border font-semibold text-sm">Ambil foto</button><button type="button" onclick="phPick('phFile')" class="btn py-2.5 rounded-xl border font-semibold text-sm">Pilih foto</button></div><input id="phCam" type="file" accept="image/*" capture="${x.cam||'environment'}" data-max="${mx}" class="hidden" onchange="pickPhoto(this)"><input id="phFile" type="file" accept="image/*" data-max="${mx}" class="hidden" onchange="pickPhoto(this)"><input type="hidden" name="img" id="phVal"></div>`}
+  const lb=`<label class="text-sm font-semibold">${x.l}</label>`,v=x.v==null?'':x.v;
+  if(x.srch)return lb+`<div class="relative mt-1 mb-4"><input name="${x.k}" value="${esc(v)}" autocomplete="off" placeholder="Ketik untuk mencari barang / jasa…" required class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]" onfocus="this.select();cbShow(this,1)" oninput="cbShow(this)" onkeydown="cbKey(event,this)"><div class="cblist hidden absolute z-50 left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl text-sm"></div></div>`;
+  if(x.ta)return lb+`<textarea name="${x.k}" rows="2" maxlength="200" ${x.opt?'':'required'} class="${inp}">${esc(v)}</textarea>`;
+  if(x.o)return lb+`<select name="${x.k}" class="${inp} bg-white">${x.o.map(o=>`<option value="${esc(o)}"${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+  return lb+`<input name="${x.k}" type="${x.t||'text'}" ${x.t=='number'?'min="0" step="any"':''} value="${esc(v)}" ${x.opt?'':'required'} class="${inp}">`;
+}
+const CB={opts:[]};
+function cbShow(inp,all){
+  const box=inp.parentNode.querySelector('.cblist'),q=all?[]:inp.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const m=CB.opts.map((o,i)=>({o,i})).filter(({o})=>q.every(w=>o.toLowerCase().includes(w)));
+  box.innerHTML=m.length?m.map(({o,i})=>`<button type="button" data-i="${i}" onmousedown="event.preventDefault();cbPick(this)" class="block w-full text-left px-4 py-2.5 hover:bg-amber-50 border-b last:border-0">${esc(o)}</button>`).join(''):'<div class="px-4 py-3 text-slate-400">Tidak ditemukan</div>';
+  box.classList.remove('hidden');
+}
+function cbPick(b){const w=b.closest('.relative'),inp=w.querySelector('input');inp.value=CB.opts[+b.dataset.i];w.querySelector('.cblist').classList.add('hidden')}
+function cbKey(e,inp){
+  const box=inp.parentNode.querySelector('.cblist');
+  if(e.key==='Enter'&&!box.classList.contains('hidden')){const f=box.querySelector('button');e.preventDefault();if(f)cbPick(f)}
+  if(e.key==='Escape')box.classList.add('hidden');
+}
+document.addEventListener('click',e=>{if(!e.target.closest('.cblist')&&!(e.target.matches&&e.target.matches('input[onfocus*=cbShow]')))document.querySelectorAll('.cblist').forEach(b=>b.classList.add('hidden'))});
+function phPick(id){document.getElementById(id).click()}
+function setPhoto(u){document.getElementById('phVal').value=u;if(u)document.getElementById('phImg').src=u;document.getElementById('phPrev').classList.toggle('hidden',!u)}
+function pickPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;
+  if(!f.type.startsWith('image/')){inp.value='';return toast('File harus berupa gambar')}
+  const rd=new FileReader();rd.onload=()=>{const im=new Image();
+    im.onload=()=>{const mx=+inp.dataset.max||640,k=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);setPhoto(c.toDataURL('image/jpeg',.7))};
+    im.onerror=()=>toast('Foto tidak bisa dibaca');im.src=rd.result};
+  rd.readAsDataURL(f);inp.value=''}
+function viewPhoto(i){formModal('Foto servis – '+esc(servis[i].a),[],()=>{},'Tutup','<img src="'+servis[i].img+'" alt="" class="w-full rounded-xl">')}
+function formModal(title,fields,ok,btn='Simpan',msg=''){
+  const f=$('#fform'),inp='mt-1 mb-4 w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#F59E0B]';
+  f.innerHTML=`<h3 class="text-xl font-extrabold mb-3">${title}</h3>${msg?`<p class="text-sm text-slate-600 mb-4">${msg}</p>`:''}`+fields.map(x=>fieldHtml(x,inp)).join('')+`<p id="ferr" class="text-red-600 text-sm mb-3 hidden"></p><div class="flex justify-end gap-2 mt-2"><button type="button" onclick="closeF()" class="btn px-4 py-2.5 rounded-xl border font-semibold">Batal</button><button class="btn px-4 py-2.5 rounded-xl bg-[#F59E0B] font-bold text-[#0F172A]">${btn}</button></div>`;
+  f.onsubmit=async e=>{e.preventDefault();const r=await ok(Object.fromEntries(new FormData(f)));if(r){const p=$('#ferr');p.textContent=r;p.classList.remove('hidden')}else closeF()};
+  const ph=fields.find(x=>x.photo&&x.v);if(ph)setPhoto(ph.v);
+  fade($('#fmodal'),true);
+}
+function closeF(){fade($('#fmodal'),false)}
+$('#fmodal').addEventListener('click',e=>{if(e.target.id=='fmodal')closeF()});
+
+/* ALAT */
+function addItem(){if(!isAdm())return toast('Hanya admin yang dapat menambah alat ke katalog',1);formModal('Tambah Alat Sewa',[{k:'n',l:'Nama alat'},{k:'p',l:'Harga sewa per hari (Rp)',t:'number'},{k:'q',l:'Jumlah stok (unit)',t:'number',v:1},{photo:1},{k:'i',l:'Ikon',o:['🧰','⚡','🔥','🔨','🏗️','🔧','🔌']}],d=>{
+  if(!d.n.trim())return 'Nama alat wajib diisi.';
+  const q=Math.floor(+d.q);if(!(q>=0))return 'Jumlah stok tidak valid.';
+  items.push({n:d.n.trim(),p:+d.p,q,s:q>0?'Tersedia':'Disewa',c:COL[items.length%COL.length],i:d.i,img:d.img||''});saveItems();cards('all',$('#search').value.toLowerCase());toast('Alat ditambahkan');sync('tambahAlat',{nama:d.n.trim(),harga:+d.p,stok:q,status:q>0?'Tersedia':'Disewa'})})}
+function delItem(i){if(!isAdm())return toast('Hanya admin yang dapat menghapus');formModal('Hapus alat?',[],()=>{const n=items[i].n;items.splice(i,1);saveItems();cards('all','');toast('Alat dihapus');sync('hapusAlat',{nama:n})},'Hapus','Alat <b>'+esc(items[i].n)+'</b> akan dihapus dari katalog.')}
+function editStok(i){if(!isAdm())return toast('Hanya admin yang dapat mengubah data');const x=items[i],st=stockOf(x);
+  formModal('Atur Stok – '+esc(x.n),[{k:'q',l:'Jumlah stok total (unit)',t:'number',v:st.q}],d=>{
+    const q=Math.floor(+d.q);if(!(q>=0))return 'Jumlah stok tidak valid.';
+    if(q<st.out)return 'Stok total tidak boleh kurang dari unit yang sedang disewa ('+st.out+').';
+    x.q=q;syncStock(1);saveItems();cards('all',$('#search').value.toLowerCase());toast('Stok '+x.n+' diperbarui');sync('ubahStok',{nama:x.n,stok:q})},'Simpan','Sedang disewa: <b>'+st.out+'</b> unit · ready: <b>'+st.av+'</b> unit.')}
+/* stok otomatis: unit keluar = invoice sewa yang belum dikembalikan dan belum lunas */
+function qOf(v){return Math.max(1,Math.floor(+v.n)||1)}
+function stockOf(x){const q=x.q==null||isNaN(+x.q)?1:Math.max(0,Math.floor(+x.q)),out=invs.reduce((a,v)=>a+(!isSrv(v)&&v.b===x.n&&!v.kb&&!v.l?qOf(v):0),0);return{q,out,av:Math.max(0,q-out)}}
+function syncStock(push){let ch=false;items.forEach(x=>{if(x.q==null)x.q=1;const s=stockOf(x).av>0?'Tersedia':'Disewa';if(x.s!==s){x.s=s;ch=true;if(push)sync('ubahStatus',{nama:x.n,status:s})}});if(ch)LS.s('aj_items',items);return ch}
+let curF='all';
+function cards(f,q){syncStock();
+  const adm=isAdm();f=curF;q=q==null?$('#search').value.toLowerCase():q;const q2=$('#katSearch').value.trim().toLowerCase();
+  $('#cards').innerHTML=items.map((x,i)=>[x,i]).filter(([x])=>{const t=(x.n+' '+x.s).toLowerCase();return (f=='all'||x.s==f)&&t.includes(q)&&t.includes(q2)}).map(([x,i])=>`
+  <div class="lift bg-white rounded-2xl overflow-hidden border border-slate-100 flex flex-col">
+    <div class="h-40 grid place-items-center text-6xl relative grid-bg" style="background-color:#0F172A">${x.img?`<img src="${x.img}" alt="" class="absolute inset-0 w-full h-full object-cover">`:`<span style="filter:drop-shadow(0 0 20px ${x.c})">${x.i}</span>`}
+      <span class="absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full ${x.s=='Tersedia'?'bg-emerald-500 text-white':'bg-amber-400 text-[#0F172A]'}">${x.s=='Tersedia'?'Ready '+stockOf(x).av+' / '+stockOf(x).q:'Habis · 0 / '+stockOf(x).q}</span>
+      ${adm?`<button onclick="delItem(${i})" title="Hapus alat" class="absolute top-3 left-3 w-8 h-8 rounded-full bg-red-500/90 hover:bg-red-500 text-white text-sm grid place-items-center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>`:''}</div>
+    <div class="p-5 flex-1 flex flex-col"><h3 class="font-bold leading-snug">${esc(x.n)}</h3>
+      <p class="mt-2 text-xl font-extrabold">${rp(x.p)} <span class="text-sm font-medium text-slate-400">/ hari</span></p><p class="text-xs text-slate-500 mt-1">Stok ${stockOf(x).q} unit · disewa ${stockOf(x).out} · ready ${stockOf(x).av}</p>
+      <button ${x.s!='Tersedia'?'disabled':''} onclick="sewa(${i})" class="btn mt-4 py-2.5 rounded-xl font-bold ${x.s=='Tersedia'?'bg-[#F59E0B] hover:bg-amber-400 text-[#0F172A]':'bg-slate-200 text-slate-400 cursor-not-allowed'}">${x.s=='Tersedia'?'Sewa Sekarang':'Stok Habis'}</button>
+      ${adm?`<button onclick="editStok(${i})" class="mt-2 text-xs font-semibold text-slate-500 hover:text-[#0F172A]">Atur stok</button>`:''}</div></div>`).join('')||'<p class="text-slate-500">Tidak ada alat ditemukan.</p>';
+}
+async function sewa(i){const nama=items[i].n;addInv('Sewa: '+nama,true);
+  try{await apiPost({action:'sewa',alat:nama,tanggal:new Date().toISOString(),oleh:me?me.email:''});toast(nama+' tercatat di spreadsheet')}
+  catch(e){toast('API tidak terjangkau, '+nama+' belum tersimpan')}}
+
+/* SERVIS */
+const SST=['Antrian','Dikerjakan','Selesai'],SCL={Antrian:'bg-slate-200 text-slate-700',Dikerjakan:'bg-amber-100 text-amber-700',Selesai:'bg-emerald-100 text-emerald-700'};
+let curServ=null;
+const skey=v=>'Servis: '+v.a+' – '+v.k,servInv=v=>invs.filter(x=>x.b===skey(v));
+function addServis(){const adm=isAdm();formModal('Tambah Servis Alat',[{k:'a',l:'Nama alat / jenis mesin'},{k:'k',l:'Pekerjaan / perbaikan'},{k:'b',l:'Estimasi biaya (Rp)',t:'number'},...(adm?[{k:'s',l:'Status',o:SST}]:[]),{photo:1}],d=>{
+  if(!d.a.trim()||!d.k.trim())return 'Nama alat dan pekerjaan wajib diisi.';
+  const st=adm?d.s:'Antrian';
+  servis.unshift({a:d.a.trim(),k:d.k.trim(),t:today(),b:+d.b,s:st,done:st==='Selesai'?Date.now():0,img:d.img||'',by:me?me.nama:''});saveServis();servisRows();toast('Servis ditambahkan');sync('tambahServis',{alat:d.a.trim(),pekerjaan:d.k.trim(),biaya:+d.b,status:st})},'Simpan',adm?'':'Status pengerjaan diatur oleh admin.')}
+function editServis(i){if(!isAdm())return toast('Hanya admin yang dapat mengubah data');const v=servis[i],old=skey(v);
+  formModal('Edit Servis Alat',[{k:'a',l:'Nama alat',v:v.a},{k:'k',l:'Pekerjaan / keluhan',v:v.k},{k:'b',l:'Estimasi biaya (Rp)',t:'number',v:v.b},{k:'s',l:'Status',o:SST,v:v.s},{photo:1,v:v.img||''}],d=>{
+    if(!d.a.trim()||!d.k.trim())return 'Nama alat dan pekerjaan wajib diisi.';
+    const was=v.s;v.a=d.a.trim();v.k=d.k.trim();v.b=+d.b;v.s=d.s;v.img=d.img||'';if(d.s!==was)v.done=d.s==='Selesai'?Date.now():0;
+    const nw=skey(v);if(nw!==old){invs.forEach(x=>{if(x.b===old)x.b=nw});saveInvs();refInv()}
+    saveServis();servisRows();toast('Servis diperbarui');sync('ubahServis',{alat:v.a,status:v.s,pekerjaan:v.k,biaya:v.b})})}
+function delServis(i){if(!isAdm())return toast('Hanya admin yang dapat menghapus');formModal('Hapus data servis?',[],()=>{curServ=null;custClose();servis.splice(i,1);saveServis();servisRows();toast('Servis dihapus')},'Hapus','Data servis <b>'+esc(servis[i].a)+'</b> akan dihapus.')}
+function setServis(i,s){if(!isAdm())return toast('Hanya admin yang dapat mengubah data');const v=servis[i];if(v.s===s)return;v.s=s;v.done=s==='Selesai'?Date.now():0;saveServis();servisRows();toast('Status servis: '+s);sync('ubahServis',{alat:v.a,status:s})}
+function servisRows(){const g=$('#srows');if(!g)return;const q=$('#servSearch').value.trim().toLowerCase(),
+  list=servis.map((v,i)=>({v,i})).filter(({v})=>!q||[v.a,v.k,v.s,v.t,...servInv(v).map(x=>x.t)].join(' ').toLowerCase().includes(q));
+  $('#servCount').textContent=servis.length+' servis · perbaikan, perawatan, dan rewinding motor'+(q?' · '+list.length+' cocok':'');
+  g.innerHTML=list.map(({v,i})=>{const iv=servInv(v),cu=[...new Set(iv.map(x=>x.t).filter(Boolean))],chips=[['Masuk',v.t],...(v.img?[['Foto','ada']]:[]),...cu.map(x=>['Penyewa',x])],vis=chips.slice(0,3);
+   return `<button onclick="servOpen(${i})" class="lift text-left p-4 rounded-xl bg-slate-50 hover:bg-amber-50 border border-transparent hover:border-amber-200 transition">
+    <div class="flex items-start justify-between gap-2"><div class="min-w-0"><b class="block truncate">${esc(v.a)}</b><p class="text-slate-500 truncate">${esc(v.k)}</p></div>
+    <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${SCL[v.s]}">${v.s}</span></div>
+    <div class="mt-3 flex flex-wrap gap-1.5">${vis.map(([e,x])=>`<span class="px-2 py-1 rounded-lg bg-white border text-xs text-slate-600 max-w-full truncate"><span class="text-slate-400">${e}</span> ${esc(x)}</span>`).join('')}${chips.length>3?`<span class="px-2 py-1 rounded-lg bg-[#0F172A] text-white text-xs font-semibold">+${chips.length-3} lainnya</span>`:''}</div>
+    <p class="mt-3 text-xs text-slate-500">${iv.length} invoice · <b class="text-slate-700">${rp(+v.b||0)}</b></p></button>`}).join('')||`<p class="text-slate-500 col-span-full py-6 text-center">${q?'Servis tidak ditemukan.':'Belum ada data servis.'}</p>`;
+  if(curServ!=null&&!$('#cmodal').classList.contains('hidden'))servDetail(curServ)}
+function servOpen(i){curServ=i;servDetail(i);const m=$('#cmodal');m.classList.remove('hidden');m.classList.add('flex');requestAnimationFrame(()=>{m.style.opacity=1})}
+function servClose(){custClose()}
+function servDetail(i){const v=servis[i];if(!v){servClose();return}
+  const iv=servInv(v),adm=isAdm(),fld=(l,x)=>`<div><p class="text-xs text-slate-400">${l}</p><p class="font-semibold break-words">${x?esc(x):'<span class="text-slate-300 font-normal">–</span>'}</p></div>`;
+  $('#cbox').innerHTML=`<div class="flex items-start justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><div class="w-12 h-12 shrink-0 rounded-full bg-[#0F172A] text-xl grid place-items-center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-[#F59E0B]" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><div class="min-w-0"><h3 class="text-xl font-extrabold truncate">${esc(v.a)}</h3><p class="text-sm text-slate-500">Detail servis alat</p></div></div>
+   <div class="flex gap-2 shrink-0">${adm?`<button onclick="editServis(${i})" class="btn px-3 py-2 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold hover:bg-amber-100">Edit Servis</button>`:''}<button onclick="servClose()" class="btn px-3 py-2 rounded-lg border text-xs font-semibold" aria-label="Tutup">✕</button></div></div>
+   ${v.img?`<img src="${v.img}" onclick="viewPhoto(${i})" alt="" class="mt-5 w-full max-h-72 object-cover rounded-xl border cursor-pointer" title="Klik untuk perbesar">`:''}
+   <div class="mt-5 grid sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 text-sm">${fld('Pekerjaan / keluhan',v.k)}${fld('Tanggal masuk',v.t)}${fld('Biaya',rp(+v.b||0))}${fld('Selesai pada',v.done?new Date(v.done).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}):'')}</div>
+   <h4 class="mt-6 mb-2 font-extrabold">Status pengerjaan</h4>
+   <div class="grid grid-cols-3 gap-2 text-xs font-bold">${SST.map(s=>`<button ${adm?`onclick="setServis(${i},'${s}')"`:'disabled'} class="btn py-2.5 rounded-xl border ${v.s===s?SCL[s]+' border-transparent':'bg-white text-slate-400'}">${s}</button>`).join('')}</div>
+   <div class="mt-6 mb-2 flex items-center justify-between gap-2"><h4 class="font-extrabold">Invoice terkait</h4><button onclick="addInv(skey(servis[${i}]))" class="btn px-3 py-2 rounded-lg bg-[#0F172A] text-white text-xs font-semibold hover:bg-slate-700">Buat invoice</button></div>
+   <div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="text-slate-500 border-b"><tr><th class="py-2">No. Invoice</th><th>Penyewa</th><th>Total</th><th>Status</th></tr></thead><tbody>
+   ${iv.map(x=>{const n=invs.indexOf(x);return `<tr onclick="openInv(${n})" class="border-b last:border-0 hover:bg-amber-50 cursor-pointer transition" title="Klik untuk lihat / cetak invoice"><td class="py-3 font-semibold whitespace-nowrap">${esc(x.no)}</td><td>${esc(cn(x))}</td><td class="font-semibold whitespace-nowrap">${rp(calc(x).tot)}</td><td><span class="px-3 py-1 rounded-full text-xs font-bold ${x.l?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}">${x.l?'Lunas':'Belum Lunas'}</span></td></tr>`}).join('')||'<tr><td colspan="4" class="py-5 text-slate-400">Belum ada invoice untuk servis ini.</td></tr>'}</tbody></table></div>
+   <div class="flex justify-between gap-2 mt-5">${adm?`<button onclick="delServis(${i})" class="btn px-4 py-2.5 rounded-xl bg-red-50 text-red-600 font-semibold">Hapus</button>`:'<span></span>'}<button onclick="servClose()" class="btn px-4 py-2.5 rounded-xl bg-[#F59E0B] font-bold text-[#0F172A]">Tutup</button></div>`}
+
+/* AKUN */
+const avatar=(u,cls)=>u.img?`<img src="${u.img}" alt="" class="${cls} rounded-full object-cover shrink-0">`:`<div class="${cls} rounded-full bg-[#0F172A] text-[#F59E0B] grid place-items-center font-bold shrink-0">${esc(String(u.nama||'?').charAt(0).toUpperCase())}</div>`;
+function refreshMe(){if(!me)return;$('#meName').textContent=me.nama;$('#meRole').textContent=me.role;$('#meAv').innerHTML=me.img?`<img src="${me.img}" alt="" class="w-full h-full object-cover">`:esc(String(me.nama).charAt(0).toUpperCase())}
+const nameTaken=(nama,skip)=>users.some((u,i)=>i!==skip&&String(u.nama).trim().toLowerCase()===nama.toLowerCase()),
+  mailTaken=(em,skip)=>users.some((u,i)=>i!==skip&&String(u.email).toLowerCase()===em);
+function addUser(){if(!isAdm())return toast('Hanya admin yang dapat menambah akun',1);formModal('Tambah Akun',[{k:'nama',l:'Nama lengkap (bisa dipakai untuk login)'},{k:'email',l:'Email',t:'email'},{k:'pw',l:'Password (min. 6 karakter)',t:'password'},{k:'role',l:'Peran',o:['user','admin']},{photo:1,l:'Foto profil (opsional)',max:320,cam:'user'}],async d=>{
+  const em=d.email.trim().toLowerCase(),nama=d.nama.trim();
+  if(!nama)return 'Nama wajib diisi.';
+  if(d.pw.length<6)return 'Password minimal 6 karakter.';
+  if(mailTaken(em,-1))return 'Email sudah terdaftar.';
+  if(nameTaken(nama,-1))return 'Nama sudah dipakai akun lain.';
+  users.push({nama,email:em,h:await sha(d.pw),pw:d.pw,role:d.role,img:d.img||''});saveUsers();userRows();toast('Akun ditambahkan')})}
+function editUser(i){const u=users[i];if(!u)return;if(!isAdm()&&u!==me)return toast('Anda hanya dapat mengedit akun sendiri');
+  const self=u===me,f=[{k:'nama',l:'Nama lengkap (bisa dipakai untuk login)',v:u.nama},{k:'email',l:'Email',t:'email',v:u.email},{k:'pw',l:'Password baru (kosongkan jika tidak diubah)',t:'password',opt:1}];
+  if(isAdm()&&!self)f.push({k:'role',l:'Peran',o:['user','admin'],v:u.role});
+  f.push({photo:1,l:'Foto profil',max:320,cam:'user',v:u.img||''});
+  formModal(self?'Edit Profil Saya':'Edit Akun',f,async d=>{
+    const em=d.email.trim().toLowerCase(),nama=d.nama.trim(),pw=d.pw||'';
+    if(!nama)return 'Nama wajib diisi.';
+    if(!em.includes('@'))return 'Email tidak valid.';
+    if(pw&&pw.length<6)return 'Password minimal 6 karakter.';
+    if(mailTaken(em,i))return 'Email sudah dipakai akun lain.';
+    if(nameTaken(nama,i))return 'Nama sudah dipakai akun lain.';
+    u.nama=nama;u.email=em;u.img=d.img||'';if(pw){u.h=await sha(pw);u.pw=pw}if(d.role&&isAdm()&&!self)u.role=d.role;
+    saveUsers();userRows();refreshMe();toast(self?'Profil diperbarui':'Akun diperbarui')},'Simpan',oldPwMsg(u))}
+function editMe(){const i=users.indexOf(me);if(i>=0)editUser(i)}
+function delUser(i){if(!isAdm())return toast('Hanya admin yang dapat menghapus');const u=users[i];
+  if(u===me)return toast('Tidak bisa menghapus akun yang sedang dipakai');
+  formModal('Hapus akun?',[],()=>{users.splice(i,1);saveUsers();userRows();toast('Akun dihapus')},'Hapus','Akun <b>'+esc(u.email)+'</b> akan dihapus.')}
+function togRole(i){if(!isAdm())return toast('Hanya admin yang dapat mengubah peran',1);const u=users[i];
+  if(u===me)return toast('Tidak bisa mengubah peran akun sendiri');
+  u.role=u.role=='admin'?'user':'admin';saveUsers();userRows()}
+const pwShown=new Set();
+function togPw(i){const u=users[i];if(!u||!isAdm())return;pwShown.has(u.email)?pwShown.delete(u.email):pwShown.add(u.email);userRows()}
+function oldPwMsg(u){return u.pw?'Password saat ini: <span id="oldPw" data-v="'+esc(u.pw)+'" class="font-mono font-semibold">••••••••</span> <button type="button" onclick="togOldPw()" id="oldPwBtn" class="ml-1 px-2 py-0.5 rounded-lg border text-xs font-semibold">Lihat</button>':'Password saat ini belum tersimpan. Isi password baru untuk menyimpannya.'}
+function togOldPw(){const e=document.getElementById('oldPw'),b=document.getElementById('oldPwBtn'),h=e.textContent.includes('•');e.textContent=h?e.dataset.v:'••••••••';b.textContent=h?'Sembunyikan':'Lihat'}
+function userRows(){const q=$('#userSearch').value.trim().toLowerCase(),
+  list=users.map((u,i)=>({u,i})).filter(({u})=>!q||[u.nama,u.email,u.role].join(' ').toLowerCase().includes(q));
+  $('#urows').innerHTML=list.map(({u,i})=>`<tr class="border-b last:border-0 hover:bg-slate-50 transition"><td class="py-3"><div class="flex items-center gap-3">${avatar(u,'w-10 h-10')}<span class="font-semibold">${esc(u.nama)}${u===me?' <span class="text-xs text-slate-400 font-normal">(Anda)</span>':''}</span></div></td><td>${esc(u.email)}</td>
+  <td><button onclick="togRole(${i})" title="Klik untuk ganti peran" class="px-3 py-1 rounded-full text-xs font-bold ${u.role=='admin'?'bg-[#0F172A] text-[#F59E0B]':'bg-slate-100 text-slate-600'}">${u.role}</button></td>
+  <td class="whitespace-nowrap">${u.pw?`<span class="font-mono text-xs">${pwShown.has(u.email)?esc(u.pw):'••••••••'}</span> <button onclick="togPw(${i})" class="btn px-2 py-1 rounded-lg border text-xs" title="Lihat / sembunyikan password">${pwShown.has(u.email)?'Sembunyikan':'Lihat'}</button>`:`<span class="text-xs text-slate-400" title="Password akan tampil setelah akun ini login atau passwordnya diganti">belum tersimpan</span>`}</td>
+  <td class="text-right whitespace-nowrap"><button onclick="editUser(${i})" class="btn px-3 py-2 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold hover:bg-amber-100">Edit</button> <button onclick="delUser(${i})" class="btn px-3 py-2 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100">Hapus</button></td></tr>`).join('')||'<tr><td class="py-6 text-slate-500" colspan="5">Akun tidak ditemukan.</td></tr>'}
+
+/* LOGIN / DAFTAR */
+function showReg(on){$('#loginForm').classList.toggle('hidden',on);$('#regForm').classList.toggle('hidden',!on);if(on)$('#regForm').classList.add('fade')}
+const msg=(id,t)=>{const e=$(id);e.textContent=t;e.classList.toggle('hidden',!t)};
+$('#regBtn').onclick=async()=>{
+  await ready;const nama=$('#rNama').value.trim(),em=$('#rEmail').value.trim().toLowerCase(),pw=$('#rPass').value;
+  if(!nama||!em.includes('@'))return msg('#rErr','Isi nama dan email yang valid.');
+  if(pw.length<6)return msg('#rErr','Password minimal 6 karakter.');
+  if(users.some(u=>u.email.toLowerCase()==em))return msg('#rErr','Email sudah terdaftar.');
+  if(nameTaken(nama,-1))return msg('#rErr','Nama sudah dipakai akun lain.');
+  users.push({nama,email:em,h:await sha(pw),pw,role:'user'});saveUsers();msg('#rErr','');
+  showReg(false);$('#user').value=em;$('#pass').value='';msg('#err','');msg('#ok','Akun dibuat. Silakan masuk.')};
+const DT=['Persen (%)','Rupiah (Rp)'];
+function calc(v){const sub=v.d*v.h*qOf(v),raw=+v.dv||0,dc=Math.min(sub,Math.max(0,Math.round(v.dt==='Rp'?raw:sub*raw/100))),dpp=sub-dc;return{sub,dc,tot:dpp}}
+function pDisc(d,sub){const val=+d.dv||0,r=d.dt===DT[1];if(val<0)return{e:'Diskon tidak boleh negatif.'};if(!r&&val>100)return{e:'Diskon persen maksimal 100%.'};if(r&&val>sub)return{e:'Diskon melebihi subtotal ('+rp(sub)+').'};return{dt:r?'Rp':'%',dv:val}}
+function nextNo(){const n=new Date(),pre='INV-'+String(n.getDate()).padStart(2,'0')+String(n.getMonth()+1).padStart(2,'0')+'-';
+  const mx=invs.reduce((m,v)=>String(v.no).startsWith(pre)?Math.max(m,parseInt(String(v.no).slice(pre.length))||0):m,0);return pre+String(mx+1).padStart(2,'0')}
+const refInv=()=>rows($('#search').value.toLowerCase());
+function addInv(pre,fromSewa){const adm=isAdm();
+  const op=[...items.map(x=>({l:'Sewa: '+x.n,b:x.n,h:x.p,it:x})),...servis.map(x=>({l:'Servis: '+x.a+' – '+x.k,b:'Servis: '+x.a+' – '+x.k,h:x.b}))];
+  if(!op.length)return toast('Belum ada alat atau servis');
+  CB.opts=op.map(x=>x.l);
+  formModal('Buat Invoice',[{k:'t',l:'Penyewa / perusahaan (opsional)',opt:1},{k:'pr',l:'Proyek (opsional)',opt:1},{k:'b',l:'Barang / jasa (ketik untuk mencari)',srch:1,v:pre},{k:'n',l:'Jumlah unit (khusus sewa alat)',t:'number',v:1,opt:1},{k:'d',l:'Durasi (hari)',t:'number',v:1},...(adm?[{k:'dt',l:'Jenis diskon',o:DT,v:DT[0]},{k:'dv',l:'Diskon (opsional)',t:'number',v:0,opt:1},{k:'st',l:'Status pembayaran',o:['Belum Lunas','Lunas']}]:[]),{k:'nt',l:'Catatan untuk struk (opsional)',ta:1,opt:1}],d=>{
+    const qb=String(d.b||'').trim().toLowerCase(),o=op.find(x=>x.l.toLowerCase()===qb)||(()=>{const m=op.filter(x=>x.l.toLowerCase().includes(qb));return qb&&m.length===1?m[0]:null})(),dur=Math.floor(+d.d);
+    if(!o)return 'Pilih barang / jasa dari daftar (ketik lalu pilih salah satu hasil).';if(!(dur>=1))return 'Durasi minimal 1 hari.';
+    const qty=o.it?Math.max(1,Math.floor(+d.n)||1):1;
+    const lunasNow=adm&&d.st==='Lunas';
+    if(o.it&&!lunasNow){const st=stockOf(o.it);if(qty>st.av)return 'Stok ready '+o.b+' hanya '+st.av+' unit (diminta '+qty+').'}
+    const g=adm?pDisc(d,dur*qty*o.h):{dt:'%',dv:0};if(g.e)return g.e;
+    const v={no:nextNo(),t:(d.t||'').trim(),pr:(d.pr||'').trim(),b:o.b,n:qty,d:dur,h:o.h,l:lunasNow,tg:today(),ts:Date.now(),by:me?me.nama:'',dt:g.dt,dv:g.dv,nt:(d.nt||'').trim()};
+    const was=o.it?o.it.s:'';
+    invs.unshift(v);syncStock(1);saveInvs();saveItems();GRP.add(gkey(v.t));refInv();cards('all',$('#search').value.toLowerCase());toast('Invoice '+v.no+' dibuat'+(o.it?' · stok ready '+o.b+': '+stockOf(o.it).av:''));
+    sync('tambahInvoice',{no:v.no,penyewa:v.t,proyek:v.pr,barang:v.b,jumlah:v.n,durasi:v.d,harga:v.h,diskon:v.dv,tipeDiskon:v.dt,tanggal:v.tg,catatan:v.nt})},'Buat','No. invoice otomatis: <b>'+nextNo()+'</b><br>Nama penyewa boleh dikosongkan. Stok alat berkurang otomatis dan kembali saat invoice lunas / alat dikembalikan.'+(adm?'':'<br>Status pembayaran dan diskon diatur oleh admin.'))}
+function editDisc(i){if(!isAdm())return toast('Hanya admin yang dapat mengubah data');const v=invs[i],sub=v.d*v.h*qOf(v);
+  formModal('Edit Diskon',[{k:'dt',l:'Jenis diskon',o:DT,v:v.dt==='Rp'?DT[1]:DT[0]},{k:'dv',l:'Nilai diskon',t:'number',v:+v.dv||0,opt:1}],d=>{
+    const g=pDisc(d,sub);if(g.e)return g.e;v.dt=g.dt;v.dv=g.dv;saveInvs();refInv();
+    if(!$('#modal').classList.contains('hidden'))openInv(i);
+    toast('Diskon diperbarui');sync('ubahDiskon',{no:v.no,diskon:v.dv,tipeDiskon:v.dt})},'Simpan','Invoice <b>'+esc(v.no)+'</b> · subtotal '+rp(sub))}
+function delInv(i){if(!isAdm())return toast('Hanya admin yang dapat menghapus');const v=invs[i];
+  formModal('Hapus invoice?',[],()=>{invs.splice(i,1);syncStock(1);saveInvs();refInv();cards('all',$('#search').value.toLowerCase());toast('Invoice dihapus');sync('hapusInvoice',{no:v.no})},'Hapus','Invoice <b>'+esc(v.no)+'</b> a/n '+esc(cn(v))+' akan dihapus permanen.')}
+const GRP=new Set(),gkey=n=>String(n||'').toLowerCase().replace(/[.,]/g,' ').replace(/\s+/g,' ').trim(),cn=v=>String(v.t||'').trim()||'Tanpa nama';
+function grpTog(k){GRP.has(k)?GRP.delete(k):GRP.add(k);refInv()}
+function rows(q=''){const adm=isAdm(),ACT=new Map(activeRentals().map(x=>[x.i,x])),q2=$('#invSearch').value.trim().toLowerCase(),srch=!!(q||q2),G=new Map();
+  invs.forEach((v,i)=>{const t=[v.no,v.t,v.pr,v.b,v.nt,v.tg,v.l?'lunas':'belum lunas'].join(' ').toLowerCase();if(!(t.includes(q)&&t.includes(q2)))return;const k=gkey(v.t);if(!G.has(k))G.set(k,{k,n:cn(v),l:[]});G.get(k).l.push({v,i})});
+  const FOLD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0 text-[#F59E0B]" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+  const tr=({v,i})=>{const c=calc(v),sr=isSrv(v),late=ACT.has(i)&&ACT.get(i).diff>0;return `
+  <tr class="border-b last:border-0 hover:bg-slate-50 transition${late?' late':''}"><td class="py-4 pl-6 font-semibold">${esc(v.no)}</td><td><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${sr?'bg-amber-100 text-amber-700':'bg-slate-100 text-slate-600'}">${sr?'Servis':'Sewa'}</span><br><span class="text-xs text-slate-400">${esc(v.pr||'')}</span></td><td>${esc(v.b)}${!sr&&qOf(v)>1?`<br><span class="text-xs text-slate-400">${qOf(v)} unit</span>`:''}</td><td>${v.d} hari${ACT.has(i)?rentBadge(ACT.get(i)):(v.kb&&!sr?'<br><span class="text-[11px] text-slate-400">Dikembalikan</span>':'')}</td><td class="font-semibold">${rp(c.tot)}${c.dc?`<br><span class="text-xs font-medium text-emerald-600">Diskon −${rp(c.dc)}</span>`:''}</td>
+  <td><${adm?`button onclick="togLunas(${i})" title="Klik untuk ganti status"`:'span'} class="px-3 py-1 rounded-full text-xs font-bold ${v.l?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}">${v.l?'Lunas':'Belum Lunas'}</${adm?'button':'span'}></td>
+  <td class="text-right whitespace-nowrap"><button onclick="openInv(${i})" class="btn px-3 py-2 rounded-lg bg-[#0F172A] text-white text-xs font-semibold hover:bg-slate-700">Lihat / Cetak</button> <button onclick="openStruk(${i})" class="btn px-3 py-2 rounded-lg border text-xs font-semibold">Struk</button>${adm&&ACT.has(i)?` <button onclick="retInv(${i})" class="btn px-3 py-2 rounded-lg border text-xs font-semibold" title="Tandai alat sudah dikembalikan">Kembalikan</button>`:''}${adm?` <button onclick="editDisc(${i})" class="btn px-3 py-2 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold hover:bg-amber-100">Diskon</button> <button onclick="delInv(${i})" class="btn px-3 py-2 rounded-lg bg-red-50 text-red-600 text-xs font-semibold hover:bg-red-100">Hapus</button>`:''}</td></tr>`};
+  $('#rows').innerHTML=[...G.values()].map(g=>{const open=srch||GRP.has(g.k),tot=g.l.reduce((a,x)=>a+calc(x.v).tot,0),due=g.l.filter(x=>!x.v.l).length,ns=g.l.filter(x=>isSrv(x.v)).length,nr=g.l.length-ns;
+    return `<tr class="border-b bg-slate-50 hover:bg-amber-50 cursor-pointer transition" data-k="${esc(g.k)}" onclick="grpTog(this.dataset.k)" title="Klik untuk buka / tutup folder"><td colspan="7" class="py-3 px-3"><div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0">${FOLD}<b class="truncate">${esc(g.n)}</b><span class="text-xs text-slate-500">${g.l.length} invoice · ${nr} sewa · ${ns} servis</span></div><div class="flex items-center gap-2 text-xs"><b>${rp(tot)}</b>${due?`<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold">${due} belum lunas</span>`:'<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">Lunas</span>'}<span class="text-slate-400">${open?'▾':'▸'}</span></div></div></td></tr>`+(open?g.l.map(tr).join(''):'')}).join('')||'<tr><td class="py-6 text-slate-500" colspan="7">Belum ada invoice.</td></tr>';
+}
+function openInv(i){
+  const v=invs[i],c=calc(v),sub=c.sub;
+  $('#inv').innerHTML=`
+  <div class="flex justify-between items-start border-b-4 border-[#F59E0B] pb-5">
+    <div class="flex gap-3 items-center"><img src="${LOGO}" alt="Logo" class="w-16 h-16 rounded-full object-contain">
+    <div><h3 class="font-extrabold text-lg">CV. AMERTA JAYA TEKNIK</h3><p class="text-xs text-slate-500">Sewa Alat · Rewinding Motor 1–3 Phase · Manufaktur<br>Serang, Banten · CP 089665619986<br>Amertajayateknik@gmail.com</p></div></div>
+    <div class="text-right"><p class="text-2xl font-extrabold text-[#0F172A]">INVOICE</p><p class="text-sm font-semibold">${v.no}</p></div></div>
+  <div class="grid grid-cols-2 gap-4 my-5 text-sm"><div><p class="text-slate-400 text-xs">Ditagihkan kepada</p><b>${esc(cn(v))}</b><p>${esc(v.pr||'')}</p></div>
+    <div class="text-right"><p class="text-slate-400 text-xs">Tanggal sewa</p><b>${v.tg}</b><p>Durasi ${v.d} hari</p>${dueLine(v,i)}
+    <span class="inline-block mt-1 px-3 py-1 rounded-full text-xs font-bold ${v.l?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}">${v.l?'LUNAS':'BELUM LUNAS'}</span></div></div>
+  <table class="w-full text-sm"><thead class="bg-[#0F172A] text-white"><tr><th class="p-2 text-left">Barang</th><th class="p-2">Jml</th><th class="p-2">Hari</th><th class="p-2 text-right">Harga/hari</th><th class="p-2 text-right">Subtotal</th></tr></thead>
+    <tbody><tr class="border-b"><td class="p-2">${esc(v.b)}</td><td class="p-2 text-center">${qOf(v)}</td><td class="p-2 text-center">${v.d}</td><td class="p-2 text-right">${rp(v.h)}</td><td class="p-2 text-right">${rp(sub)}</td></tr></tbody></table>${v.nt?`<p class="text-sm mt-3"><span class="text-slate-400 text-xs">Catatan:</span> ${esc(v.nt)}</p>`:''}
+  <div class="ml-auto w-64 mt-4 text-sm space-y-1"><div class="flex justify-between"><span>Subtotal</span><span>${rp(sub)}</span></div>${c.dc?`<div class="flex justify-between text-emerald-700"><span>Diskon${v.dt==='%'?' ('+(+v.dv)+'%)':''}</span><span>−${rp(c.dc)}</span></div>`:''}
+    <div class="flex justify-between font-extrabold text-lg border-t pt-2"><span>Total</span><span class="text-[#0F172A]">${rp(c.tot)}</span></div></div>
+  <p class="text-xs text-slate-400 mt-6">Pembayaran via transfer bank. Mohon sertakan nomor invoice. Terima kasih atas kepercayaan Anda.</p>
+  <div class="noprint flex justify-end gap-2 mt-6">${isAdm()?`<button onclick="editDisc(${i})" class="btn px-4 py-2.5 rounded-xl border font-semibold">Edit diskon</button>`:''}${isAdm()&&activeRentals().some(x=>x.i===i)?`<button onclick="retInv(${i})" class="btn px-4 py-2.5 rounded-xl border font-semibold">Tandai dikembalikan</button>`:''}<button onclick="closeInv()" class="btn px-4 py-2.5 rounded-xl border font-semibold">Tutup</button><button onclick="openStruk(${i})" class="btn px-4 py-2.5 rounded-xl border font-semibold">Struk</button><button onclick="printInv()" class="btn px-4 py-2.5 rounded-xl bg-[#F59E0B] font-bold text-[#0F172A]">Cetak PDF</button></div>`;
+  const m=$('#modal');m.classList.remove('hidden');m.classList.add('flex');requestAnimationFrame(()=>{m.style.opacity=1;$('#inv').style.transform='none'});
+}
+function closeInv(){const m=$('#modal');m.style.opacity=0;$('#inv').style.transform='translateY(20px)';setTimeout(()=>{m.classList.add('hidden');m.classList.remove('flex')},300)}
+$('#modal').addEventListener('click',e=>{if(e.target.id=='modal')closeInv()});
+function toast(t,w){w=w||/^(Hanya admin|Tidak bisa|Anda hanya)/.test(t);const d=document.createElement('div');d.textContent=(w?'! ':'✓ ')+t;d.className='fixed bottom-6 right-6 z-[70] text-white px-5 py-3 rounded-xl shadow-xl fade text-sm max-w-[90vw]';d.style.background=w?'#B91C1C':'#0F172A';document.body.appendChild(d);setTimeout(()=>d.remove(),w?5000:2200)}
+
+function invDate(v){if(v.ts)return new Date(v.ts);const M={jan:0,feb:1,mar:2,apr:3,mei:4,jun:5,jul:6,agu:7,agt:7,ags:7,sep:8,okt:9,nov:10,des:11},p=String(v.tg||'').trim().split(/\s+/),mo=M[(p[1]||'').slice(0,3).toLowerCase()];return mo==null||!+p[0]||!+p[2]?null:new Date(+p[2],mo,+p[0])}
+function dashVals(n=new Date()){const cur=t=>!!t&&t.getMonth()==n.getMonth()&&t.getFullYear()==n.getFullYear(),
+  isS=v=>String(v.b).startsWith('Servis:'),sk=v=>'Servis: '+v.a+' – '+v.k,billed=new Set(invs.map(v=>v.b)),
+  paid=invs.filter(v=>v.l&&cur(invDate(v))),
+  rs=paid.filter(v=>!isS(v)).reduce((a,v)=>a+calc(v).tot,0),
+  ss=paid.filter(isS).reduce((a,v)=>a+calc(v).tot,0)+servis.filter(v=>v.s==='Selesai'&&!billed.has(sk(v))&&cur(invDate({ts:v.done,tg:v.t}))).reduce((a,v)=>a+(+v.b||0),0);
+  return{avail:items.reduce((a,x)=>a+stockOf(x).av,0),rent:items.reduce((a,x)=>a+stockOf(x).out,0),due:invs.filter(v=>!v.l).length,late:activeRentals().filter(x=>x.diff>0).length,revSewa:rs,revServis:ss,rev:rs+ss,exp:expSum(n),net:rs+ss-expSum(n)}}
+function updDash(){renderOverdue();const V=dashVals();netUpd(V);$$('.count').forEach(el=>{const to=V[el.dataset.k]||0,from=+String(el.textContent).replace(/\D/g,'')||0,t0=performance.now();el._t=t0;
+  if(from===to){el.textContent=to.toLocaleString('id-ID');return}
+  (function f(t){if(el._t!==t0)return;const p=Math.min((t-t0)/700,1),v=Math.round(from+(to-from)*(1-Math.pow(1-p,3)));el.textContent=v.toLocaleString('id-ID');if(p<1)requestAnimationFrame(f)})(t0)})}
+const counters=updDash;
+function togLunas(i){if(!isAdm())return toast('Hanya admin yang dapat mengubah status');const v=invs[i];v.l=!v.l;syncStock(1);saveInvs();refInv();cards('all',$('#search').value.toLowerCase());
+  if(!$('#modal').classList.contains('hidden'))openInv(i);toast(v.no+': '+(v.l?'Lunas':'Belum Lunas'));sync('ubahStatusInvoice',{no:v.no,lunas:v.l})}
+
+function show(el,on){if(on){el.classList.remove('hidden');requestAnimationFrame(()=>el.classList.remove('hide'))}else{el.classList.add('hide');setTimeout(()=>el.classList.add('hidden'),500)}}
+function fade(el,on){if(on){el.classList.remove('hidden');el.classList.add('flex');requestAnimationFrame(()=>el.style.opacity=1)}else{el.style.opacity=0;setTimeout(()=>{el.classList.add('hidden');el.classList.remove('flex')},400)}}
+
+$('#eye').onclick=()=>{const p=$('#pass'),h=p.type=='password';p.type=h?'text':'password';$('#eyeI').style.color=h?'#F59E0B':''};
+$('#loginBtn').onclick=async()=>{
+  msg('#ok','');const u=$('#user').value.trim().toLowerCase(),p=$('#pass').value;
+  if(!u||!p)return msg('#err','Isi nama/email dan password terlebih dahulu.');
+  await ready;const h=await sha(p),acc=users.find(x=>(String(x.email).toLowerCase()==u||String(x.nama).trim().toLowerCase()==u)&&x.h==h);
+  if(!acc)return msg('#err','Nama/email atau password salah.');
+  msg('#err','');if(acc.pw!==p){acc.pw=p;saveUsers()}me=acc;warned=false;document.body.dataset.role=acc.role;
+  refreshMe();
+  fade($('#loader'),true);
+  setTimeout(()=>{show($('#login'),false);show($('#dash'),true);counters();loadData();servisRows();userRows();calRender();setTimeout(()=>fade($('#loader'),false),300)},1300);
+};
+$('#logout').onclick=()=>{me=null;document.body.dataset.role='';$('#pass').value='';fade($('#loader'),true);setTimeout(()=>{show($('#dash'),false);show($('#login'),true);fade($('#loader'),false)},900)};
+$('#burger').onclick=()=>$('#side').classList.toggle('-translate-x-full');
+$$('.nav').forEach(a=>a.onclick=()=>{$$('.nav').forEach(x=>x.classList.remove('on'));a.classList.add('on');$('#side').classList.add('-translate-x-full');
+  const t=$(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});return false});
+$$('.nav').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+$$('.f').forEach(b=>b.onclick=()=>{$$('.f').forEach(x=>x.className='f px-4 py-2 rounded-full bg-white border');b.className='f px-4 py-2 rounded-full bg-[#0F172A] text-white';curF=b.dataset.f;cards()});
+$('#search').oninput=e=>{const q=e.target.value.toLowerCase();cards('all',q);rows(q)};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(!$('#smodal').classList.contains('hidden'))closeStruk();else closeInv()}});
+/* DATA PENYEWA */
+let custBio=LS.g('aj_cust',{}),custLim=6,curCust=null;
+const ckey=n=>String(n||'').trim().toLowerCase(),isSv=v=>String(v.b).startsWith('Servis:');
+const saveCust=()=>sv('aj_cust',custBio);
+function custList(){const m=new Map();
+  invs.forEach((v,i)=>{const k=ckey(v.t);if(!k)return;if(!m.has(k))m.set(k,{k,n:String(v.t).trim(),idx:[]});m.get(k).idx.push(i)});
+  Object.keys(custBio).forEach(k=>{if(!m.has(k))m.set(k,{k,n:custBio[k].n||k,idx:[]})});
+  return [...m.values()].map(c=>{const iv=c.idx.map(i=>invs[i]),bio=custBio[c.k]||{},items=[...new Set(iv.filter(v=>!isSv(v)).map(v=>v.b))],svc=[...new Set(iv.filter(isSv).map(v=>String(v.b).replace(/^Servis:\s*/,'')))],
+    last=iv.find(v=>v.pr);
+    return{...c,bio,items,svc,pr:bio.pr||(last?last.pr:''),tot:iv.reduce((a,v)=>a+calc(v).tot,0),due:iv.filter(v=>!v.l).length}})}
+function custRows(){const g=$('#custGrid');if(!g)return;const q=$('#custSearch').value.trim().toLowerCase(),all=custList(),
+  list=all.filter(c=>!q||[c.n,c.pr,c.bio.tel,c.bio.al,...c.items,...c.svc].join(' ').toLowerCase().includes(q));
+  $('#custCount').textContent=all.length+' penyewa · diperbarui otomatis dari invoice'+(q?' · '+list.length+' cocok':'');
+  const shown=q?list:list.slice(0,custLim);
+  g.innerHTML=shown.map(c=>{const chips=[...c.items.map(x=>['Sewa',x]),...c.svc.map(x=>['Servis',x])],vis=chips.slice(0,3);
+   return `<button onclick="custOpen('${encodeURIComponent(c.k)}')" class="lift text-left p-4 rounded-xl bg-slate-50 hover:bg-amber-50 border border-transparent hover:border-amber-200 transition">
+    <div class="flex items-start justify-between gap-2"><div class="min-w-0"><b class="block truncate">${esc(c.n)}</b><p class="text-slate-500 truncate">${esc(c.pr||'Proyek belum diisi')}</p></div>
+    ${c.due?`<span class="shrink-0 px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[11px] font-bold">${c.due} belum lunas</span>`:(c.idx.length?'<span class="shrink-0 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">Lunas</span>':'')}</div>
+    <div class="mt-3 flex flex-wrap gap-1.5">${vis.map(([e,x])=>`<span class="px-2 py-1 rounded-lg bg-white border text-xs text-slate-600 max-w-full truncate"><span class="text-slate-400">${e}</span> ${esc(x)}</span>`).join('')||'<span class="text-xs text-slate-400">Belum ada alat disewa</span>'}${chips.length>3?`<span class="px-2 py-1 rounded-lg bg-[#0F172A] text-white text-xs font-semibold">+${chips.length-3} lainnya</span>`:''}</div>
+    <p class="mt-3 text-xs text-slate-500">${c.idx.length} invoice · <b class="text-slate-700">${rp(c.tot)}</b></p></button>`}).join('')||`<p class="text-slate-500 col-span-full py-6 text-center">${q?'Penyewa tidak ditemukan.':'Belum ada penyewa. Data muncul otomatis saat invoice dibuat.'}</p>`;
+  $('#custMore').classList.toggle('hidden',!!q||list.length<=custLim);
+  if(curCust&&!$('#cmodal').classList.contains('hidden'))custDetail(curCust)}
+$('#custSearch').addEventListener('input',custRows);
+function custOpen(k){curCust=decodeURIComponent(k);custDetail(curCust);const m=$('#cmodal');m.classList.remove('hidden');m.classList.add('flex');requestAnimationFrame(()=>{m.style.opacity=1})}
+function custClose(){const m=$('#cmodal');m.style.opacity=0;curCust=null;curServ=null;setTimeout(()=>{m.classList.add('hidden');m.classList.remove('flex')},300)}
+$('#cmodal').addEventListener('click',e=>{if(e.target.id=='cmodal')custClose()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#cmodal').classList.contains('hidden')&&$('#modal').classList.contains('hidden')&&$('#smodal').classList.contains('hidden')&&$('#fmodal').classList.contains('hidden'))custClose()});
+function custDetail(k){const c=custList().find(x=>x.k===k);if(!c){custClose();return}
+  const b=c.bio,paid=c.idx.filter(i=>invs[i].l).reduce((a,i)=>a+calc(invs[i]).tot,0),
+   cnt={};c.idx.forEach(i=>{const v=invs[i];cnt[v.b]=cnt[v.b]||{n:0,d:0};cnt[v.b].n++;cnt[v.b].d+=v.d});
+  const fld=(l,v)=>`<div><p class="text-xs text-slate-400">${l}</p><p class="font-semibold break-words">${v?esc(v):'<span class="text-slate-300 font-normal">–</span>'}</p></div>`;
+  $('#cbox').innerHTML=`<div class="flex items-start justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><div class="w-12 h-12 shrink-0 rounded-full bg-[#0F172A] text-[#F59E0B] grid place-items-center font-extrabold text-lg">${esc(c.n.charAt(0).toUpperCase())}</div><div class="min-w-0"><h3 class="text-xl font-extrabold truncate">${esc(c.n)}</h3><p class="text-sm text-slate-500">Biodata & riwayat invoice</p></div></div>
+   <div class="flex gap-2 shrink-0">${isAdm()?`<button onclick="custEdit()" class="btn px-3 py-2 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold hover:bg-amber-100">Edit Biodata</button>`:''}<button onclick="custClose()" class="btn px-3 py-2 rounded-lg border text-xs font-semibold" aria-label="Tutup">✕</button></div></div>
+   <div class="mt-5 grid sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 text-sm">${fld('Proyek',c.pr)}${fld('Telepon / WhatsApp',b.tel)}${fld('Email',b.em)}${fld('Alamat',b.al)}</div>
+   <div class="mt-4 grid grid-cols-3 gap-3 text-center text-sm"><div class="p-3 rounded-xl bg-slate-50"><p class="text-xs text-slate-400">Invoice</p><b class="text-lg">${c.idx.length}</b></div><div class="p-3 rounded-xl bg-emerald-50"><p class="text-xs text-emerald-700">Sudah dibayar</p><b class="text-lg">${rp(paid)}</b></div><div class="p-3 rounded-xl ${c.due?'bg-red-50':'bg-slate-50'}"><p class="text-xs ${c.due?'text-red-700':'text-slate-400'}">Belum lunas</p><b class="text-lg">${rp(c.tot-paid)}</b></div></div>
+   <h4 class="mt-6 mb-2 font-extrabold">Barang / jasa yang disewa</h4><div class="flex flex-wrap gap-2 text-xs">${Object.entries(cnt).map(([n,x])=>`<span class="px-3 py-1.5 rounded-lg bg-white border">${isSv({b:n})?'Servis':'Sewa'} <b>${esc(String(n).replace(/^Servis:\s*/,''))}</b> · ${x.n}× · ${x.d} hari</span>`).join('')||'<span class="text-slate-400">Belum ada.</span>'}</div>
+   <h4 class="mt-6 mb-2 font-extrabold">Invoice</h4><div class="overflow-x-auto"><table class="w-full text-sm text-left"><thead class="text-slate-500 border-b"><tr><th class="py-2">No. Invoice</th><th>Tanggal</th><th>Barang</th><th>Total</th><th>Status</th></tr></thead><tbody>
+   ${c.idx.map(i=>{const v=invs[i];return `<tr onclick="openInv(${i})" class="border-b last:border-0 hover:bg-amber-50 cursor-pointer transition" title="Klik untuk lihat / cetak invoice"><td class="py-3 font-semibold whitespace-nowrap">${esc(v.no)}</td><td class="whitespace-nowrap">${esc(v.tg)}</td><td>${esc(v.b)}<br><span class="text-xs text-slate-400">${v.d} hari</span></td><td class="font-semibold whitespace-nowrap">${rp(calc(v).tot)}</td><td><span class="px-3 py-1 rounded-full text-xs font-bold ${v.l?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}">${v.l?'Lunas':'Belum Lunas'}</span></td></tr>`}).join('')||'<tr><td colspan="5" class="py-5 text-slate-400">Belum ada invoice.</td></tr>'}</tbody></table></div>
+   <div class="flex justify-end mt-5"><button onclick="custClose()" class="btn px-4 py-2.5 rounded-xl bg-[#F59E0B] font-bold text-[#0F172A]">Tutup</button></div>`}
+function custEdit(){if(!isAdm())return toast('Hanya admin yang dapat mengubah data');const k=curCust,c=custList().find(x=>x.k===k);if(!c)return;const b=c.bio;
+  formModal('Edit Biodata – '+esc(c.n),[{k:'pr',l:'Proyek',v:b.pr!=null?b.pr:c.pr,opt:1},{k:'tel',l:'Telepon / WhatsApp',v:b.tel||'',opt:1},{k:'em',l:'Email',v:b.em||'',opt:1},{k:'al',l:'Alamat',v:b.al||'',opt:1}],d=>{
+    custBio[k]={n:c.n,pr:(d.pr||'').trim(),tel:(d.tel||'').trim(),em:(d.em||'').trim(),al:(d.al||'').trim()};saveCust();custRows();toast('Biodata disimpan');
+    sync('ubahPenyewa',{nama:c.n,proyek:custBio[k].pr,telepon:custBio[k].tel,email:custBio[k].em,alamat:custBio[k].al})})}
+/* KALENDER TRANSAKSI */
+const MN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const dkey=t=>t.getFullYear()+'-'+t.getMonth()+'-'+t.getDate();
+const rpk=n=>n>=1e6?(n/1e6).toFixed(n%1e6?1:0).replace('.',',')+'jt':n>=1e3?Math.round(n/1e3)+'rb':String(n);
+let calY=new Date().getFullYear(),calM=new Date().getMonth(),calSel=dkey(new Date());
+const calMatch=(v,q)=>!q||[v.no,v.t,v.pr,v.b,v.tg,v.l?'lunas':'belum lunas'].join(' ').toLowerCase().includes(q);
+function calNav(d){calM+=d;while(calM<0){calM+=12;calY--}while(calM>11){calM-=12;calY++}calSel=null;calRender()}
+function calToday(){const n=new Date();calY=n.getFullYear();calM=n.getMonth();calSel=dkey(n);calRender()}
+function calPick(k){calSel=k;calRender();const e=$('#calDetail');if(e)e.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function calJump(i){const d=invDate(invs[i]);if(!d)return;calY=d.getFullYear();calM=d.getMonth();calSel=dkey(d);calRender();$('#calDetail').scrollIntoView({behavior:'smooth',block:'center'})}
+function calRender(){const g=$('#calGrid');if(!g)return;
+  const q=$('#calSearch').value.trim().toLowerCase(),by=new Map(),sv=new Map(),all=[];
+  invs.forEach((v,i)=>{const d=invDate(v);if(!d||!calMatch(v,q))return;const k=dkey(d);if(!by.has(k))by.set(k,[]);by.get(k).push(i);all.push({i,d})});
+  if(!q)servis.forEach((s,i)=>{const d=invDate({tg:s.t});if(!d)return;const k=dkey(d);if(!sv.has(k))sv.set(k,[]);sv.get(k).push(i)});
+  $('#calMonth').value=calY+'-'+String(calM+1).padStart(2,'0');
+  $('#calTitle').textContent=MN[calM]+' '+calY;
+  const inM=all.filter(x=>x.d.getFullYear()===calY&&x.d.getMonth()===calM),tot=inM.reduce((a,x)=>a+calc(invs[x.i]).tot,0),pd=inM.filter(x=>invs[x.i].l).reduce((a,x)=>a+calc(invs[x.i]).tot,0);
+  const box=(l,v,c)=>`<div class="p-3 rounded-xl ${c}"><p class="text-xs text-slate-500">${l}</p><b class="text-base">${v}</b></div>`;
+  $('#calSum').innerHTML=box('Transaksi bulan ini',inM.length+' invoice','bg-slate-50')+box('Total tagihan',rp(tot),'bg-slate-50')+box('Sudah dibayar',rp(pd),'bg-emerald-50')+box('Belum lunas',rp(tot-pd),tot-pd?'bg-red-50':'bg-slate-50');
+  const first=(new Date(calY,calM,1).getDay()+6)%7,days=new Date(calY,calM+1,0).getDate(),tk=dkey(new Date());let h='';
+  for(let i=0;i<first;i++)h+='<div></div>';
+  for(let d=1;d<=days;d++){const k=calY+'-'+calM+'-'+d,ls=by.get(k)||[],n=ls.length,sum=ls.reduce((a,i)=>a+calc(invs[i]).tot,0),sel=k===calSel,sn=(sv.get(k)||[]).length;
+    h+=`<button onclick="calPick('${k}')" class="cal-day min-h-[62px] sm:min-h-[84px] p-1.5 sm:p-2 rounded-xl text-left flex flex-col ${sel?'bg-[#F59E0B] text-[#0F172A]':n?'bg-amber-50 hover:bg-amber-100':'bg-slate-50 hover:bg-slate-100'} ${k===tk?'ring-2 ring-[#F59E0B]':''}" aria-label="Tanggal ${d}, ${n} invoice"><span class="text-sm font-bold">${d}</span>${n?`<span class="mt-auto text-[10px] sm:text-xs font-bold leading-tight">${n} inv</span><span class="hidden sm:block text-[10px] ${sel?'':'text-slate-500'} leading-tight">${rpk(sum)}</span>`:(sn?`<span class="mt-auto text-[10px] leading-tight">Servis ${sn}</span>`:'')}</button>`}
+  g.innerHTML=h;
+  const dt=$('#calDetail');
+  if(calSel){const p=calSel.split('-').map(Number),dd=new Date(p[0],p[1],p[2]),ls=by.get(calSel)||[],ss=sv.get(calSel)||[];
+    dt.innerHTML=`<h4 class="font-extrabold mb-2">Transaksi ${esc(dd.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</h4>`+
+     (ls.length?`<div class="overflow-x-auto"><table class="w-full text-sm text-left min-w-[560px]"><thead class="text-slate-500 border-b"><tr><th class="py-2">No. Invoice</th><th>Penyewa / Proyek</th><th>Barang</th><th>Total</th><th>Status</th></tr></thead><tbody>${ls.map(i=>{const v=invs[i];return `<tr onclick="openInv(${i})" class="border-b last:border-0 hover:bg-amber-50 cursor-pointer transition" title="Klik untuk lihat / cetak invoice"><td class="py-3 font-semibold whitespace-nowrap">${esc(v.no)}</td><td>${esc(cn(v))}<br><span class="text-xs text-slate-400">${esc(v.pr)}</span></td><td>${esc(v.b)}<br><span class="text-xs text-slate-400">${v.d} hari</span></td><td class="font-semibold whitespace-nowrap">${rp(calc(v).tot)}</td><td><span class="px-3 py-1 rounded-full text-xs font-bold ${v.l?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}">${v.l?'Lunas':'Belum Lunas'}</span></td></tr>`}).join('')}</tbody></table></div>`:`<p class="text-slate-400 text-sm">${q?'Tidak ada invoice yang cocok pada tanggal ini.':'Tidak ada invoice pada tanggal ini.'}</p>`)+
+     (ss.length?`<p class="mt-4 mb-1 text-xs font-bold text-slate-500">SERVIS MASUK</p><div class="flex flex-wrap gap-2 text-xs">${ss.map(i=>`<span class="px-3 py-1.5 rounded-lg bg-slate-50 border"><span class="text-slate-400">Servis</span> <b>${esc(servis[i].a)}</b> · ${esc(servis[i].k)} · ${esc(servis[i].s)}</span>`).join('')}</div>`:'')}
+  else dt.innerHTML='<p class="text-slate-400 text-sm">Klik salah satu tanggal untuk melihat transaksinya.</p>';
+  const rs=$('#calResults');
+  if(q){const L=[...all].sort((a,b)=>b.d-a.d);rs.innerHTML=`<h4 class="font-extrabold mb-2">Hasil pencarian invoice (${L.length})</h4><div class="grid sm:grid-cols-2 gap-2 text-sm">${L.slice(0,40).map(({i,d})=>{const v=invs[i];return `<button onclick="calJump(${i})" class="lift text-left p-3 rounded-xl bg-slate-50 hover:bg-amber-50 border border-transparent hover:border-amber-200 transition"><div class="flex justify-between gap-2"><b class="truncate">${esc(v.no)}</b><span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold ${v.l?'bg-emerald-100 text-emerald-700':'bg-red-100 text-red-700'}">${v.l?'Lunas':'Belum Lunas'}</span></div><p class="truncate">${esc(cn(v))} · ${esc(v.b)}</p><p class="text-xs text-slate-500">${d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})} · ${rp(calc(v).tot)}</p></button>`}).join('')||'<p class="text-slate-400 col-span-full">Invoice tidak ditemukan.</p>'}</div>`}
+  else rs.innerHTML='';
+  chartRender()}
+$('#calSearch').addEventListener('input',calRender);
+$('#calMonth').addEventListener('change',e=>{const m=/^(\d{4})-(\d{2})$/.exec(e.target.value);if(!m)return;calY=+m[1];calM=+m[2]-1;calSel=null;calRender()});
+/* GRAFIK PENJUALAN */
+function chartBars(list,max,onclick,every){
+  return `<div class="relative"><p class="absolute -top-1 left-0 text-[10px] text-slate-400">Maks ${max?rp(max):'Rp 0'}</p><div class="flex items-end gap-[2px] sm:gap-1 h-48 pt-4 border-b">${list.map(x=>{const t=x.p+x.u,h=max?t/max*100:0,pp=t?x.p/t*100:0;
+    return `<button type="button" onclick="${onclick(x)}" title="${esc(x.tip)}: ${rp(t)} (lunas ${rp(x.p)})" class="group flex-1 min-w-0 h-full flex flex-col justify-end ${x.sel?'opacity-100':'opacity-80 hover:opacity-100'}"><div class="w-full rounded-t overflow-hidden flex flex-col-reverse ${x.sel?'ring-2 ring-[#F59E0B] ring-offset-1':''}" style="height:${h}%;min-height:${t?3:0}px"><div style="height:${pp}%;background:#16A34A"></div><div class="flex-1" style="background:#DC2626"></div></div></button>`}).join('')}</div>
+   <div class="flex gap-[2px] sm:gap-1 mt-1">${list.map((x,i)=>`<span class="flex-1 min-w-0 text-center text-[10px] ${x.sel?'font-extrabold':'text-slate-400'}">${i%every===0||x.sel?x.lb:''}</span>`).join('')}</div></div>`}
+function chartRender(){const am=$('#chMonthly'),ad=$('#chDaily');if(!am||!ad)return;
+  const M=new Map(),D=new Map();
+  invs.forEach(v=>{const d=invDate(v);if(!d)return;const t=calc(v).tot,a=v.l?'p':'u',km=d.getFullYear()+'-'+d.getMonth(),kd=km+'-'+d.getDate();
+    [[M,km],[D,kd]].forEach(([m,k])=>{if(!m.has(k))m.set(k,{p:0,u:0});m.get(k)[a]+=t})});
+  const ms=[];for(let i=11;i>=0;i--){const d=new Date(calY,calM-i,1),k=d.getFullYear()+'-'+d.getMonth(),r=M.get(k)||{p:0,u:0};ms.push({...r,y:d.getFullYear(),m:d.getMonth(),lb:MN[d.getMonth()].slice(0,3),tip:MN[d.getMonth()]+' '+d.getFullYear(),sel:i===0})}
+  const mmax=Math.max(0,...ms.map(x=>x.p+x.u)),mt=ms.reduce((a,x)=>a+x.p+x.u,0);
+  am.innerHTML=chartBars(ms,mmax,x=>`chMonth(${x.y},${x.m})`,1);
+  $('#chMonthlySub').textContent='12 bulan s/d '+MN[calM]+' '+calY+' · total '+rp(mt);
+  const n=new Date(calY,calM+1,0).getDate(),ds=[];
+  for(let d=1;d<=n;d++){const k=calY+'-'+calM+'-'+d,r=D.get(k)||{p:0,u:0};ds.push({...r,k,lb:String(d),tip:d+' '+MN[calM]+' '+calY,sel:k===calSel})}
+  const dmax=Math.max(0,...ds.map(x=>x.p+x.u)),dt=ds.reduce((a,x)=>a+x.p+x.u,0);
+  ad.innerHTML=chartBars(ds,dmax,x=>`chDay('${x.k}')`,5);
+  $('#chDailySub').textContent=MN[calM]+' '+calY+' · total '+rp(dt)+' · mengikuti kalender'}
+function chMonth(y,m){calY=y;calM=m;calSel=null;calRender()}
+function chDay(k){calPick(k)}
+
+/* ===== BATAS WAKTU SEWA, PENGEMBALIAN, STRUK ===== */
+const DAY=864e5,d0=t=>new Date(t.getFullYear(),t.getMonth(),t.getDate()),isSrv=v=>String(v.b).startsWith('Servis:');
+const fmtD=d=>d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}),fmtJam=d=>d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',hour12:false}).replace('.',':')+' WIB';
+let warned=false;
+function dueDate(v){const s0=invDate(v);if(!s0)return null;const d=d0(s0);d.setDate(d.getDate()+(+v.d||1));return d}
+function dueInfo(v){if(isSrv(v)||v.kb)return null;const due=dueDate(v);return due?{due,diff:Math.round((d0(new Date())-due)/DAY)}:null}
+/* sewa aktif = invoice sewa terbaru per alat, alat berstatus Disewa, belum ditandai kembali */
+function activeRentals(){const out=[];
+  invs.forEach((v,i)=>{if(isSrv(v)||v.kb||v.l)return;const inf=dueInfo(v);if(inf)out.push({v,i,d:invDate(v),...inf})});
+  return out}
+function rentBadge(x){return x.diff>0?`<br><span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[11px] font-bold">Terlambat ${x.diff} hari</span>`:x.diff===0?`<br><span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-bold">Jatuh tempo hari ini</span>`:`<br><span class="text-[11px] text-slate-400">Kembali ${fmtD(x.due)}</span>`}
+function dueLine(v,i){if(isSrv(v))return '';const due=dueDate(v);if(!due)return '';const x=activeRentals().find(a=>a.i===i);
+  return `<p class="text-xs text-slate-500 mt-1">Batas kembali: <b>${fmtD(due)}</b></p>`+(v.kb?'<p class="text-xs text-slate-500">Sudah dikembalikan</p>':x?rentBadge(x).replace('<br>',''):'')}
+function renderOverdue(){
+  const dt=$('#hdrDate');if(dt)dt.textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const P=$('#overduePanel');if(!P)return;
+  const A=activeRentals(),late=A.filter(x=>x.diff>0).sort((a,b)=>b.diff-a.diff),soon=A.filter(x=>x.diff<=0&&x.diff>=-1).sort((a,b)=>b.diff-a.diff),adm=isAdm();
+  const bell=$('#bellN');if(bell){const n=late.length+soon.filter(x=>x.diff===0).length;bell.textContent=n>9?'9+':n;bell.classList.toggle('hidden',!n)}
+  if(!late.length&&!soon.length){P.className='hidden';P.innerHTML='';return}
+  const row=(x,kind)=>{const v=x.v;return `<div class="od-row"><div class="od-info"><b>${esc(v.b)}</b><span>${esc(cn(v))}${v.pr?' · '+esc(v.pr):''} · ${esc(v.no)}</span></div>
+    <div class="od-due ${kind}">${kind==='late'?'Terlambat '+x.diff+' hari':x.diff===0?'Jatuh tempo hari ini':'Jatuh tempo besok'}<small>Batas kembali ${fmtD(x.due)}</small></div>
+    <div class="od-act"><button onclick="openInv(${x.i})">Invoice</button>${adm?`<button onclick="retInv(${x.i})">Tandai dikembalikan</button>`:''}</div></div>`};
+  const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>';
+  P.className='od'+(late.length?'':' soon');
+  P.innerHTML=`<div class="od-t">${icon}<div><h3>${late.length?late.length+' penyewaan melewati batas waktu':soon.length+' penyewaan segera jatuh tempo'}</h3><p class="od-sub">${late.length?'Hubungi penyewa dan catat pengembalian alat setelah diterima.':'Ingatkan penyewa agar alat dikembalikan tepat waktu.'}</p></div></div>`
+   +late.map(x=>row(x,'late')).join('')
+   +(late.length&&soon.length?'<p class="od-grp">Segera jatuh tempo</p>':'')
+   +soon.map(x=>row(x,'soon')).join('')}
+function alertLogin(){const n=activeRentals().filter(x=>x.diff>0).length;if(n&&!warned){warned=true;toast(n+' penyewaan melewati batas waktu. Lihat panel peringatan di dashboard.',1)}}
+function retInv(i){if(!isAdm())return toast('Hanya admin yang dapat mengubah data',1);const v=invs[i];if(!v)return;
+  formModal('Tandai alat dikembalikan?',[],()=>{v.kb=Date.now();syncStock(1);saveInvs();cards('all',$('#search').value.toLowerCase());
+    refInv();if(!$('#modal').classList.contains('hidden'))openInv(i);toast(v.b+' tercatat sudah dikembalikan')},'Tandai dikembalikan',
+    '<b>'+esc(v.b)+'</b> ('+qOf(v)+' unit) dari '+esc(cn(v))+' (invoice '+esc(v.no)+') akan dicatat sudah kembali dan masuk lagi ke stok ready.')}
+let curStruk=-1,STW=Math.min(110,Math.max(40,+LS.g('aj_stw',58)||58));
+function strukHtml(v){
+  const c=calc(v),srv=isSrv(v),now=new Date(),t=v.ts?new Date(v.ts):null,row=(l,x)=>`<div class="r"><span class="lbl">${l}</span><span class="v">${x}</span></div>`;
+  let body='';
+  if(srv){const p=String(v.b).replace(/^Servis:\s*/,'').split(' – ');
+    body=row('Jenis mesin',esc(p[0]))+row('Perbaikan',esc(p.slice(1).join(' – ')||'-'))+(v.d>1?row('Durasi',v.d+' hari')+row('Biaya/hari',rp(v.h)):'')}
+  else{const due=dueDate(v);body=row('Alat',esc(v.b))+(qOf(v)>1?row('Jumlah',qOf(v)+' unit'):'')+row('Durasi',v.d+' hari')+row('Tarif/hari',rp(v.h))+(due?row('Batas kembali',fmtD(due)):'')+(v.kb?row('Dikembalikan',fmtD(new Date(v.kb))):'')}
+  const nm=String(v.t||'').trim(),note=String(v.nt||'').trim();
+  return `<div class="c"><img src="${LOGO}" alt="" class="rc-logo"><div class="rc-name">CV. AMERTA JAYA TEKNIK</div><div class="lbl">Sewa Alat · Servis · Rewinding Motor<br>Serang, Banten · 089665619986</div></div><hr>
+   <div class="c rc-t">${srv?'STRUK SERVIS':'STRUK SEWA ALAT'}</div>
+   ${row('No.',esc(v.no))}${row('Tanggal',esc(v.tg))}${row(t?'Jam':'Jam cetak',fmtJam(t||now))}${v.by?row('Petugas',esc(v.by)):''}<hr>
+   ${nm?row('Pelanggan',esc(nm)):''}${body}<hr>
+   ${c.dc?row('Subtotal',rp(c.sub))+row('Diskon'+(v.dt==='%'?' ('+(+v.dv)+'%)':''),'-'+rp(c.dc)):''}
+   <div class="r rc-tot"><span>${srv?'BIAYA SERVIS':'TOTAL SEWA'}</span><span>${rp(c.tot)}</span></div><hr>
+   ${note?`<div class="lbl">Catatan:</div><div class="rc-note">${esc(note)}</div><hr>`:''}
+   <div class="c lbl">Dicetak ${fmtD(now)} ${fmtJam(now)}<br>Terima kasih atas kepercayaan Anda</div>`}
+function applyStruk(){const b=$('#strukBox'),k=STW<=60;b.style.width=STW+'mm';b.style.padding=k?'3mm 2mm':'4mm 3mm';b.style.fontSize=k?'10px':'12px';b.style.margin='0 auto';b.classList.toggle('rc-s',k)}
+function renderStruk(){const v=invs[curStruk];if(!v)return;$('#strukBox').innerHTML=strukHtml(v);applyStruk()}
+function openStruk(i){const v=invs[i];if(!v)return;curStruk=i;$('#strukNote').value=v.nt||'';$('#strukW').value=STW;renderStruk();fade($('#smodal'),true)}
+function closeStruk(){fade($('#smodal'),false)}
+function strukNoteIn(t){const v=invs[curStruk];if(!v)return;v.nt=String(t).slice(0,200);renderStruk()}
+function strukNoteSave(){const v=invs[curStruk];if(!v)return;sv('aj_invs',invs);sync('ubahCatatan',{no:v.no,catatan:v.nt||''})}
+function strukWIn(x){const n=Math.round(+x);if(!(n>=40&&n<=110))return;STW=n;LS.s('aj_stw',n);applyStruk()}
+function setPage(css){let s=document.getElementById('pgStyle');if(!s){s=document.createElement('style');s.id='pgStyle';document.head.appendChild(s)}s.textContent=css}
+function printMode(m){const B=document.body.classList;B.remove('pr-struk','pr-inv');
+  if(m==='struk'){B.add('pr-struk');applyStruk();setPage('@page{size:'+STW+'mm '+(Math.ceil($('#strukBox').offsetHeight*25.4/96)+6)+'mm;margin:0}')}
+  else{B.add('pr-inv');setPage('@page{size:A4;margin:12mm}')}}
+function printStruk(){printMode('struk');window.print()}
+function printInv(){printMode('inv');window.print()}
+window.addEventListener('beforeprint',()=>{const B=document.body.classList;if(B.contains('pr-struk')||B.contains('pr-inv'))return;
+  if(!$('#smodal').classList.contains('hidden'))printMode('struk');else if(!$('#modal').classList.contains('hidden'))printMode('inv')});
+window.addEventListener('afterprint',()=>{document.body.classList.remove('pr-struk','pr-inv');setPage('')});
+$('#smodal').addEventListener('click',e=>{if(e.target.id=='smodal')closeStruk()});
+/* penyewa ikut ter-update setiap invoice berubah */
+{const _rows=rows;rows=function(q){_rows(q);custRows();servisRows();calRender()}}
+syncStock();custRows();
+
+$('#katSearch').addEventListener('input',()=>cards());
+$('#expMonth').addEventListener('change',expRows);$('#expSearch').addEventListener('input',expRows);
+$('#invSearch').addEventListener('input',()=>refInv());
+$('#servSearch').addEventListener('input',()=>servisRows());
+$('#userSearch').addEventListener('input',()=>userRows());
+setInterval(()=>{if(me)updDash()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&me)updDash()});
+window.addEventListener('storage',e=>{if(!me||!['aj_items','aj_invs','aj_servis','aj_cust','aj_exp'].includes(e.key))return;
+  const li=LS.g('aj_items',null),lv=LS.g('aj_invs',null),ls=LS.g('aj_servis',null);custBio=LS.g('aj_cust',{});exps=LS.g('aj_exp',exps);if(li)items=li;if(lv)invs=lv;if(ls)servis=ls;
+  cards('all',$('#search').value.toLowerCase());rows($('#search').value.toLowerCase());servisRows();updDash()});
+</script>
+</body>
+</html>
