@@ -391,7 +391,7 @@ applyThemeBtn();
 window.addEventListener('beforeprint',()=>document.documentElement.classList.remove('dark'));
 window.addEventListener('afterprint',()=>{try{if(localStorage.getItem('aj_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}});
 const LOGO='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjEwMCIgZmlsbD0iIzBDMTAxNCIvPjxwb2x5Z29uIHBvaW50cz0iODQuOTMsMjIuNDUgODguNzksOC42OSAxMTEuMjEsOC42OSAxMTUuMDcsMjIuNDUgMTI1LjcyLDI1LjMwIDEzNS45NSwxNS4zMSAxNTUuMzcsMjYuNTMgMTUxLjgzLDQwLjM4IDE1OS42Miw0OC4xNyAxNzMuNDcsNDQuNjMgMTg0LjY5LDY0LjA1IDE3NC43MCw3NC4yOCAxNzcuNTUsODQuOTMgMTkxLjMxLDg4Ljc5IDE5MS4zMSwxMTEuMjEgMTc3LjU1LDExNS4wNyAxNzQuNzAsMTI1LjcyIDE4NC42OSwxMzUuOTUgMTczLjQ3LDE1NS4zNyAxNTkuNjIsMTUxLjgzIDE1MS44MywxNTkuNjIgMTU1LjM3LDE3My40NyAxMzUuOTUsMTg0LjY5IDEyNS43MiwxNzQuNzAgMTE1LjA3LDE3Ny41NSAxMTEuMjEsMTkxLjMxIDg4Ljc5LDE5MS4zMSA4NC45MywxNzcuNTUgNzQuMjgsMTc0LjcwIDY0LjA1LDE4NC42OSA0NC42MywxNzMuNDcgNDguMTcsMTU5LjYyIDQwLjM4LDE1MS44MyAyNi41MywxNTUuMzcgMTUuMzEsMTM1Ljk1IDI1LjMwLDEyNS43MiAyMi40NSwxMTUuMDcgOC42OSwxMTEuMjEgOC42OSw4OC43OSAyMi40NSw4NC45MyAyNS4zMCw3NC4yOCAxNS4zMSw2NC4wNSAyNi41Myw0NC42MyA0MC4zOCw0OC4xNyA0OC4xNyw0MC4zOCA0NC42MywyNi41MyA2NC4wNSwxNS4zMSA3NC4yOCwyNS4zMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iNjciIGZpbGw9IiMwQzEwMTQiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjU5IiBmaWxsPSIjMEMxMDE0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMyIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBvbHlsaW5lIHBvaW50cz0iMTAwLjAwLDUwLjAwIDkyLjM1LDYzLjI2IDg2LjU5LDY0Ljg0IDkxLjc1LDcyLjcxIDgyLjM1LDcyLjE5IDg3LjUwLDgwLjA3IDc4LjEwLDc5LjU1IDgzLjI2LDg3LjQyIDczLjg2LDg2LjkwIDc5LjAyLDk0Ljc4IDY5LjYyLDk0LjI2IDc0Ljc3LDEwMi4xMyA2NS4zOCwxMDEuNjEgNzAuNTMsMTA5LjQ4IDYxLjEzLDEwOC45NiA2Mi42NSwxMTQuNzQgNTUuMDAsMTI4LjAwIi8+PHBvbHlsaW5lIHBvaW50cz0iMTAwLjAwLDUwLjAwIDEwNy42NSw2My4yNiAxMDYuMTMsNjkuMDQgMTE1LjUzLDY4LjUyIDExMC4zOCw3Ni4zOSAxMTkuNzcsNzUuODcgMTE0LjYyLDgzLjc0IDEyNC4wMiw4My4yMiAxMTguODYsOTEuMTAgMTI4LjI2LDkwLjU4IDEyMy4xMCw5OC40NSAxMzIuNTAsOTcuOTMgMTI3LjM1LDEwNS44MSAxMzYuNzUsMTA1LjI5IDEzMS41OSwxMTMuMTYgMTM3LjM1LDExNC43NCAxNDUuMDAsMTI4LjAwIi8+PHBvbHlsaW5lIHBvaW50cz0iNTUuMDAsMTI4LjAwIDcwLjMwLDEyOC4wMCA3NC41NCwxMzIuMjAgNzguNzksMTIzLjgwIDgzLjAzLDEzMi4yMCA4Ny4yNywxMjMuODAgOTEuNTEsMTMyLjIwIDk1Ljc2LDEyMy44MCAxMDAuMDAsMTMyLjIwIDEwNC4yNCwxMjMuODAgMTA4LjQ5LDEzMi4yMCAxMTIuNzMsMTIzLjgwIDExNi45NywxMzIuMjAgMTIxLjIxLDEyMy44MCAxMjUuNDYsMTMyLjIwIDEyOS43MCwxMjguMDAgMTQ1LjAwLDEyOC4wMCIvPjwvZz48L3N2Zz4=';
-const API_URL='https://script.google.com/macros/s/AKfycbw3VdWCQG1Wcl0zLH2MvnZlmVxUfRFLt0lrr-q1xnEvQgeqTCBeC2ntVAoQ-Fo_bnsI/exec';
+const API_URL='https://script.google.com/macros/s/AKfycbwMbif2qGxfBEt8weP7wWPICBLLrV7dblDMGAfEiX8KsiZNDFpn0wBjDbtR3Sb1t5AO/exec';
 let items=[
  {n:'Genset Silent 10 kVA',p:450000,s:'Tersedia',c:'#F59E0B',i:'⚡'},
  {n:'Mesin Las Inverter 450W',p:85000,s:'Tersedia',c:'#38BDF8',i:'🔥'},
@@ -441,27 +441,57 @@ function mapData(d){
         d:+pick(v,['Durasi','Qty','Jumlah','Satuan'],1)||1,
         h:+pick(v,['Harga_Satuan','Harga','harga'],0),
         l:/^(true|lunas)$/i.test(st),
-        tg:fmtTgl(pick(v,['Tanggal','Tgl'],'')),n:Math.max(1,Math.floor(+pick(v,['Jumlah_Unit','Unit'],1))||1),nt:pick(v,['Catatan','Note'],'')
+        tg:fmtTgl(pick(v,['Tanggal','Tgl'],'')),dv:+pick(v,['Diskon','Nilai_Diskon'],0)||0,dt:pick(v,['Tipe_Diskon'],'%')==='Rp'?'Rp':'%',n:Math.max(1,Math.floor(+pick(v,['Jumlah_Unit','Unit'],1))||1),nt:pick(v,['Catatan','Note'],'')
       };
     });
   }
 }
 function apiState(ok){const e=$('#apiState');if(!e)return;e.textContent=ok?'● API terhubung':'○ Mode offline (data contoh)';e.className='text-xs font-semibold px-3 py-1.5 rounded-full '+(ok?'bg-emerald-100 text-emerald-700':'bg-amber-100 text-amber-700')}
 async function loadData(){
-  try{const r=await fetch(API_URL+'?action=getData');const d=await r.json();mapData(d);apiState(true)}
-  catch(e){console.warn('API gagal',e);apiState(false)}
+  apiState(dbReady);
   syncStock();cards();rows();updDash();alertLogin();
 }
 async function apiPost(payload){
-  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(payload)});
+  const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(cred?Object.assign({},cred,payload):payload)});
   return r.json();
 }
+/* SINKRON GOOGLE SHEETS: database utama = tab tersembunyi _Data */
+let cred=null,dbVer='0',dbReady=false,dirty=false,pushT=null;
+const snap=()=>({items,invs,servis,exps,cust:custBio,users});
+function schedulePush(){if(!dbReady)return;dirty=true;clearTimeout(pushT);pushT=setTimeout(doPush,1200)}
+async function doPush(){
+  if(!dbReady||!cred)return;clearTimeout(pushT);dirty=false;
+  try{const r=await apiPost({action:'push',ver:dbVer,snap:snap()});
+    if(r.conflict){LS.s('aj_backup_konflik',snap());toast('Data di perangkat lain lebih baru. Memuat ulang…');await cloudPull();refreshAll();return}
+    if(!r.ok){dirty=true;apiState(false);return}
+    dbVer=r.ver;LS.s('aj_cloud',1);apiState(true)}
+  catch(e){dirty=true;apiState(false)}
+}
+async function cloudPull(){
+  const r=await apiPost({action:'pull'});
+  if(r.ok&&r.init){applySnap(r.snap);dbVer=r.ver}
+  return r;
+}
+function applySnap(d){
+  if(!LS.g('aj_cloud',0)&&(LS.g('aj_items',null)||LS.g('aj_invs',null)))LS.s('aj_backup_pra_cloud',snap());
+  items=d.items||[];invs=d.invs||[];servis=d.servis||[];exps=d.exps||[];custBio=d.cust||{};if(d.users&&d.users.length)users=d.users;
+  LS.s('aj_items',items);LS.s('aj_invs',invs);LS.s('aj_servis',servis);LS.s('aj_exp',exps);LS.s('aj_cust',custBio);LS.s('aj_users',users);LS.s('aj_cloud',1);
+  if(me){const m=users.find(x=>String(x.email).toLowerCase()===String(me.email).toLowerCase());if(m){me=m;document.body.dataset.role=m.role}}
+}
+function refreshAll(){const q=($('#search').value||'').toLowerCase();
+  [()=>syncStock(),()=>cards('all',q),()=>rows(q),()=>updDash(),()=>servisRows(),()=>userRows(),()=>custRows(),()=>refreshMe()].forEach(f=>{try{f()}catch(e){}})}
+setInterval(async()=>{
+  if(!dbReady||dirty||!cred||!$('#modal').classList.contains('hidden'))return;
+  try{const r=await apiPost({action:'ver'});
+    if(r.ok&&r.ver!==dbVer){const p=await cloudPull();if(p&&p.ok&&p.init){refreshAll();toast('Data diperbarui dari perangkat lain')}}}catch(e){}
+},30000);
 async function sewa(nama){
   try{await apiPost({action:'sewa',alat:nama,tanggal:new Date().toISOString()});toast(nama+' tercatat di spreadsheet')}
   catch(e){toast('API tidak terjangkau, '+nama+' belum tersimpan')}
 }
 function exportXlsx(){
   if(typeof XLSX==='undefined'){toast('Library Excel belum termuat');return}
+  if(dbReady)doPush();
   const isS=v=>String(v.b).startsWith('Servis:');
   const row=(v,jasa)=>{const c=calc(v);return{'No. Invoice':v.no,'Penyewa':v.t,'Proyek':v.pr,[jasa?'Jasa Servis':'Barang']:jasa?String(v.b).replace(/^Servis:\s*/,''):v.b,'Jumlah Unit':qOf(v),'Durasi (hari)':v.d,'Harga/hari':v.h,'Subtotal':c.sub,'Diskon':c.dc,'Total':c.tot,'Status':v.l?'Lunas':'Belum Lunas','Tanggal':v.tg}};
   const sewa=invs.filter(v=>!isS(v)).map(v=>row(v,0)),srv=invs.filter(isS).map(v=>row(v,1));
@@ -490,9 +520,9 @@ let me=null,users=LS.g('aj_users',[]),servis=LS.g('aj_servis',[
  {a:'Motor 3 Phase 5.5 kW',k:'Rewinding kumparan',t:'03 Des 2026',b:1200000,s:'Antrian'},
  {a:'Mesin Las Inverter',k:'Ganti kabel elektroda',t:'28 Nov 2026',b:150000,s:'Selesai'}]);
 {const li=LS.g('aj_items',null);if(li)items=li;const lv=LS.g('aj_invs',null);if(lv)invs=lv}
-const sv=(k,v)=>{if(!LS.s(k,v))toast('Penyimpanan browser penuh, foto/data terakhir mungkin tidak tersimpan')};
+const sv=(k,v)=>{if(!LS.s(k,v))toast('Penyimpanan browser penuh, foto/data terakhir mungkin tidak tersimpan');schedulePush()};
 const saveItems=()=>{sv('aj_items',items);updDash()},saveServis=()=>{sv('aj_servis',servis);updDash()},saveUsers=()=>sv('aj_users',users),saveInvs=()=>{sv('aj_invs',invs);updDash()};
-const sync=(action,d)=>apiPost({action,...d}).catch(()=>{});
+const sync=()=>schedulePush();
 /* PENGELUARAN */
 let exps=LS.g('aj_exp',[]);
 const saveExp=()=>{sv('aj_exp',exps);updDash()},expTot=e=>(+e.q||0)*(+e.h||0);
@@ -690,7 +720,9 @@ $('#regBtn').onclick=async()=>{
   if(pw.length<6)return msg('#rErr','Password minimal 6 karakter.');
   if(users.some(u=>u.email.toLowerCase()==em))return msg('#rErr','Email sudah terdaftar.');
   if(nameTaken(nama,-1))return msg('#rErr','Nama sudah dipakai akun lain.');
-  users.push({nama,email:em,h:await sha(pw),pw,role:'user'});saveUsers();msg('#rErr','');
+  let rr;try{rr=await apiPost({action:'register',nama,email:em,h:await sha(pw)})}catch(e){return msg('#rErr','Server tidak terjangkau. Coba lagi.')}
+  if(!rr.ok)return msg('#rErr',/DUP/.test(rr.error||'')?'Email atau nama sudah terdaftar.':/BELUM/.test(rr.error||'')?'Sistem belum siap. Admin perlu login terlebih dahulu.':'Gagal mendaftar. Coba lagi.');
+  msg('#rErr','');
   showReg(false);$('#user').value=em;$('#pass').value='';msg('#err','');msg('#ok','Akun dibuat. Silakan masuk.')};
 const DT=['Persen (%)','Rupiah (Rp)'];
 function calc(v){const sub=v.d*v.h*qOf(v),raw=+v.dv||0,dc=Math.min(sub,Math.max(0,Math.round(v.dt==='Rp'?raw:sub*raw/100))),dpp=sub-dc;return{sub,dc,tot:dpp}}
@@ -712,7 +744,7 @@ function addInv(pre,fromSewa){const adm=isAdm();
     const v={no:nextNo(),t:(d.t||'').trim(),pr:(d.pr||'').trim(),b:o.b,n:qty,d:dur,h:o.h,l:lunasNow,tg:today(),ts:Date.now(),by:me?me.nama:'',dt:g.dt,dv:g.dv,nt:(d.nt||'').trim()};
     const was=o.it?o.it.s:'';
     invs.unshift(v);syncStock(1);saveInvs();saveItems();GRP.add(gkey(v.t));refInv();cards('all',$('#search').value.toLowerCase());toast('Invoice '+v.no+' dibuat'+(o.it?' · stok ready '+o.b+': '+stockOf(o.it).av:''));
-    sync('tambahInvoice',{no:v.no,penyewa:v.t,proyek:v.pr,barang:v.b,jumlah:v.n,durasi:v.d,harga:v.h,diskon:v.dv,tipeDiskon:v.dt,tanggal:v.tg,catatan:v.nt})},'Buat','No. invoice otomatis: <b>'+nextNo()+'</b><br>Nama penyewa boleh dikosongkan. Stok alat berkurang otomatis dan kembali saat invoice lunas / alat dikembalikan.'+(adm?'':'<br>Status pembayaran dan diskon diatur oleh admin.'))}
+    sync('tambahInvoice',{no:v.no,penyewa:v.t,proyek:v.pr,barang:v.b,jumlah:v.n,durasi:v.d,harga:v.h,diskon:v.dv,tipeDiskon:v.dt,tanggal:v.tg,catatan:v.nt,lunas:v.l})},'Buat','No. invoice otomatis: <b>'+nextNo()+'</b><br>Nama penyewa boleh dikosongkan. Stok alat berkurang otomatis dan kembali saat invoice lunas / alat dikembalikan.'+(adm?'':'<br>Status pembayaran dan diskon diatur oleh admin.'))}
 function editDisc(i){if(!isAdm())return toast('Hanya admin yang dapat mengubah data');const v=invs[i],sub=v.d*v.h*qOf(v);
   formModal('Edit Diskon',[{k:'dt',l:'Jenis diskon',o:DT,v:v.dt==='Rp'?DT[1]:DT[0]},{k:'dv',l:'Nilai diskon',t:'number',v:+v.dv||0,opt:1}],d=>{
     const g=pDisc(d,sub);if(g.e)return g.e;v.dt=g.dt;v.dv=g.dv;saveInvs();refInv();
@@ -775,14 +807,17 @@ $('#eye').onclick=()=>{const p=$('#pass'),h=p.type=='password';p.type=h?'text':'
 $('#loginBtn').onclick=async()=>{
   msg('#ok','');const u=$('#user').value.trim().toLowerCase(),p=$('#pass').value;
   if(!u||!p)return msg('#err','Isi nama/email dan password terlebih dahulu.');
-  await ready;const h=await sha(p),acc=users.find(x=>(String(x.email).toLowerCase()==u||String(x.nama).trim().toLowerCase()==u)&&x.h==h);
-  if(!acc)return msg('#err','Nama/email atau password salah.');
-  msg('#err','');if(acc.pw!==p){acc.pw=p;saveUsers()}me=acc;warned=false;document.body.dataset.role=acc.role;
+  await ready;const h=await sha(p);cred={email:u,h};let r=null;
+  try{r=await cloudPull()}catch(e){r=null}
+  if(r&&!r.ok&&/LOGIN/.test(r.error||'')){cred=null;return msg('#err','Nama/email atau password salah.')}
+  const acc=users.find(x=>(String(x.email).toLowerCase()==u||String(x.nama).trim().toLowerCase()==u)&&x.h==h);
+  if(!acc){cred=null;return msg('#err','Nama/email atau password salah.')}
+  msg('#err','');if(acc.pw!==p){acc.pw=p;saveUsers()}me=acc;dbReady=!!(r&&r.ok);if(dbReady&&!r.init)doPush();warned=false;document.body.dataset.role=acc.role;
   refreshMe();
   fade($('#loader'),true);
   setTimeout(()=>{show($('#login'),false);show($('#dash'),true);counters();loadData();servisRows();userRows();calRender();setTimeout(()=>fade($('#loader'),false),300)},1300);
 };
-$('#logout').onclick=()=>{me=null;document.body.dataset.role='';$('#pass').value='';fade($('#loader'),true);setTimeout(()=>{show($('#dash'),false);show($('#login'),true);fade($('#loader'),false)},900)};
+$('#logout').onclick=()=>{if(dirty)doPush();cred=null;dbReady=false;me=null;document.body.dataset.role='';$('#pass').value='';fade($('#loader'),true);setTimeout(()=>{show($('#dash'),false);show($('#login'),true);fade($('#loader'),false)},900)};
 $('#burger').onclick=()=>$('#side').classList.toggle('-translate-x-full');
 $$('.nav').forEach(a=>a.onclick=()=>{$$('.nav').forEach(x=>x.classList.remove('on'));a.classList.add('on');$('#side').classList.add('-translate-x-full');
   const t=$(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'});return false});
